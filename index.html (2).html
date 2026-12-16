@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بنك تقييمات التاريخ الرسمي (الأسابيع 1 - 13) — أولى ثانوي الترم الأول | ميس مروه رجب</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* تعريف المتغيرات اللونية المستوحاة من الهوية الفرعونية الذهبية والداكنة */
+    :root {
+      --bg: #0c1016;
+      --card: #151b24;
+      --card-elevated: #1c2430;
+      --text: #f3f6fa;
+      --muted: #9aa5b4;
+      --gold: #e0b36a;
+      --amber: #f59e0b;
+      --amber-bright: #fbbf24;
+      --amber-dark: #b45309;
+      --success: #22c55e;
+      --danger: #ef4444;
+      --border: #2a3441;
+      --accent-blue: #38bdf8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', 'Inter', 'Segoe UI', Tahoma, sans-serif;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 15% 0%, rgba(245, 158, 11, 0.11), transparent 42%),
+        radial-gradient(circle at 85% 10%, rgba(224, 179, 106, 0.08), transparent 38%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 84px;
+      line-height: 1.75;
+      overflow-x: hidden;
+    }
+
+    /* الشريط المتحرك المتصل باسم ميس مروه رجب */
+    .marquee-wrapper {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: linear-gradient(90deg, #1a1208 0%, #2b1d0c 50%, #1a1208 100%);
+      border-bottom: 1.5px solid rgba(245, 158, 11, 0.45);
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.55);
+      overflow: hidden;
+      backdrop-filter: blur(10px);
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScrollRTL 34s linear infinite;
+      will-change: transform;
+    }
+
+    .marquee-wrapper:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    .marquee-group {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .marquee-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 26px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: #fde68a;
+      white-space: nowrap;
+    }
+
+    .marquee-teacher {
+      color: #ffffff;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.28), rgba(180, 83, 9, 0.35));
+      border: 1px solid rgba(251, 191, 36, 0.5);
+      padding: 2px 12px;
+      border-radius: 999px;
+      font-weight: 800;
+      box-shadow: 0 0 14px rgba(245, 158, 11, 0.2);
+    }
+
+    .marquee-sep {
+      color: var(--amber);
+      font-size: 1.1rem;
+      opacity: 0.85;
+    }
+
+    @keyframes marqueeScrollRTL {
+      0% {
+        transform: translate3d(0, 0, 0);
+      }
+      100% {
+        transform: translate3d(-50%, 0, 0);
+      }
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 18px 14px 0;
+    }
+
+    /* ترويسة الصفحة الرئيسية */
+    header.hero-header {
+      position: relative;
+      background: linear-gradient(135deg, rgba(42, 28, 12, 0.92) 0%, rgba(21, 27, 36, 0.96) 58%, rgba(16, 23, 34, 0.98) 100%);
+      border: 1.5px solid rgba(245, 158, 11, 0.45);
+      border-radius: 20px;
+      padding: 26px 20px;
+      text-align: center;
+      margin-bottom: 18px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+    }
+
+    header.hero-header::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(245, 158, 11, 0.12) 1px, transparent 1px);
+      background-size: 22px 22px;
+      pointer-events: none;
+      opacity: 0.55;
+    }
+
+    .hero-badge-top {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(245, 158, 11, 0.15);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      color: var(--amber-bright);
+      padding: 5px 15px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    header.hero-header h1 {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: clamp(1.3rem, 3.2vw, 1.85rem);
+      font-weight: 800;
+      color: var(--amber-bright);
+      margin-bottom: 8px;
+    }
+
+    header.hero-header p {
+      position: relative;
+      color: var(--muted);
+      font-size: 0.95rem;
+      max-width: 740px;
+      margin: 0 auto;
+    }
+
+    /* أزرار تبديل نمط الأسئلة */
+    .mode-switch {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .mode-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: var(--card);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      padding: 13px 18px;
+      border-radius: 14px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+    }
+
+    .mode-btn:hover {
+      border-color: rgba(245, 158, 11, 0.65);
+      background: var(--card-elevated);
+      transform: translateY(-1px);
+    }
+
+    .mode-btn.active {
+      background: linear-gradient(135deg, #b45309 0%, #92400e 100%);
+      border-color: var(--amber-bright);
+      color: #ffffff;
+      box-shadow: 0 8px 22px rgba(180, 83, 9, 0.35);
+    }
+
+    /* صندوق الفلاتر والبحث */
+    .filters-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 15px;
+      margin-bottom: 16px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .filters-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .field-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .field-icon {
+      position: absolute;
+      right: 12px;
+      color: var(--amber);
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    select.filter-control,
+    input.filter-control {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      padding: 10px 38px 10px 14px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    select.filter-control:focus,
+    input.filter-control:focus {
+      border-color: var(--amber);
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.15);
+    }
+
+    /* شريط الإحصائيات والتقدم */
+    .stats-bar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 14px 18px;
+      border-radius: 16px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.24);
+    }
+
+    .stats-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.94rem;
+    }
+
+    .stat-group {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .stat-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: var(--amber-bright);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+
+    .badge-success {
+      background: rgba(34, 197, 94, 0.15);
+      border-color: rgba(34, 197, 94, 0.38);
+      color: #86efac;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: #0d1118;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #d97706 0%, #fbbf24 65%, #22c55e 100%);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* بطاقة السؤال */
+    .q-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+      transition: border-color 0.2s ease;
+    }
+
+    .q-card:hover {
+      border-color: rgba(224, 179, 106, 0.35);
+    }
+
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 0.84rem;
+      color: var(--muted);
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed rgba(154, 165, 180, 0.18);
+    }
+
+    .q-tags {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .tag-week {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(245, 158, 11, 0.15);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      color: var(--amber-bright);
+      padding: 3px 11px;
+      border-radius: 9px;
+      font-weight: 700;
+    }
+
+    .tag-type {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(56, 189, 248, 0.13);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      color: #7dd3fc;
+      padding: 3px 11px;
+      border-radius: 9px;
+      font-weight: 600;
+    }
+
+    .q-num {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .q-text {
+      font-size: 1.07rem;
+      font-weight: 700;
+      margin-bottom: 15px;
+      color: #ffffff;
+    }
+
+    .options {
+      display: grid;
+      gap: 10px;
+    }
+
+    .opt-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: right;
+      background: var(--card-elevated);
+      border: 1.5px solid var(--border);
+      color: var(--text);
+      padding: 12px 15px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 0.96rem;
+      font-weight: 600;
+      transition: all 0.18s ease;
+    }
+
+    .opt-content {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .opt-bullet {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.45);
+      flex-shrink: 0;
+    }
+
+    .opt-status-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--amber);
+      background: #232d3c;
+      transform: translateX(-2px);
+    }
+
+    .opt-btn.correct {
+      background: rgba(34, 197, 94, 0.16);
+      border-color: var(--success);
+      color: #bbf7d0;
+      font-weight: 700;
+    }
+
+    .opt-btn.correct .opt-bullet {
+      background: var(--success);
+    }
+
+    .opt-btn.wrong {
+      background: rgba(239, 68, 68, 0.16);
+      border-color: var(--danger);
+      color: #fecaca;
+    }
+
+    .opt-btn.wrong .opt-bullet {
+      background: var(--danger);
+    }
+
+    .opt-btn:disabled {
+      cursor: default;
+    }
+
+    /* صندوق التفسير */
+    .explanation {
+      margin-top: 14px;
+      padding: 13px 15px;
+      border-radius: 12px;
+      background: #0d1219;
+      border: 1px solid rgba(245, 158, 11, 0.25);
+      border-right: 4px solid var(--amber);
+      font-size: 0.92rem;
+      color: #d6deea;
+      display: none;
+    }
+
+    .explanation-header {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--amber-bright);
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    /* أزرار وصناديق الأسئلة المقالية */
+    .essay-ans-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #b45309 0%, #92400e 100%);
+      color: #fff;
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      padding: 9px 16px;
+      border-radius: 11px;
+      cursor: pointer;
+      font-size: 0.92rem;
+      font-weight: 700;
+      transition: all 0.2s ease;
+    }
+
+    .essay-ans-btn:hover {
+      background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+      transform: translateY(-1px);
+    }
+
+    .essay-ans-box {
+      margin-top: 13px;
+      padding: 13px 16px;
+      border-radius: 12px;
+      background: #0c1611;
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      border-right: 4px solid var(--success);
+      color: #dcfce7;
+      font-size: 0.95rem;
+      display: none;
+    }
+
+    .essay-ans-header {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: #86efac;
+      font-weight: 800;
+      margin-bottom: 5px;
+    }
+
+    /* حالة عدم وجود نتائج */
+    .empty-state {
+      background: var(--card);
+      border: 1px dashed var(--border);
+      border-radius: 18px;
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .empty-state-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: rgba(245, 158, 11, 0.12);
+      color: var(--amber);
+      margin-bottom: 10px;
+    }
+
+    /* أزرار التحكم السفلي */
+    .actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 24px;
+      flex-wrap: wrap;
+    }
+
+    .btn-main {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #b45309 0%, #92400e 100%);
+      color: #fff;
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      padding: 12px 24px;
+      border-radius: 13px;
+      font-size: 0.98rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+    }
+
+    .btn-main:hover {
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      color: #0c1016;
+      transform: translateY(-1px);
+    }
+
+    /* أيقونات SVG الموحدة */
+    .icon-svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .icon-sm {
+      width: 15px;
+      height: 15px;
+    }
+
+    .icon-lg {
+      width: 24px;
+      height: 24px;
+    }
+
+    @media (max-width: 640px) {
+      .q-card {
+        padding: 16px;
+      }
+      .marquee-item {
+        font-size: 0.86rem;
+        padding: 9px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- الشريط المتحرك المتصل باسم ميس مروه رجب -->
+  <div class="marquee-wrapper" role="region" aria-label="شريط إشراف وتقدير ميس مروه رجب">
+    <div class="marquee-track">
+      <div class="marquee-group">
+        <span class="marquee-item">
+          <svg class="icon-svg icon-sm" viewBox="0 0 24 24"><path d="M12 3l2.6 5.3L20.5 9l-4.2 4.1 1 5.9L12 16.2 6.7 19l1-5.9L3.5 9l5.9-.7L12 3z"/></svg>
+          <span>إشراف وتقديم:</span>
+          <span class="marquee-teacher">ميس مروه رجب</span>
+        </span>
+        <span class="marquee-sep">✦</span>
+        <span class="marquee-item">
+          <svg class="icon-svg icon-sm" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span>بنك تقييمات التاريخ الرسمي • الصف الأول الثانوي (الترم الأول)</span>
+        </span>
+        <span class="marquee-sep">✦</span>
+        <span class="marquee-item">
+          <svg class="icon-svg icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+          <span>الأسابيع (1 – 13) • 195 سؤال اختيار + 40 سؤال مقالي</span>
+        </span>
+        <span class="marquee-sep">✦</span>
+        <span class="marquee-item">
+          <svg class="icon-svg icon-sm" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          <span>مع ميس مروه رجب نحو التفوق والدرجة النهائية في التاريخ</span>
+        </span>
+        <span class="marquee-sep">✦</span>
+      </div>
+
+      <div class="marquee-group" aria-hidden="true">
+        <span class="marquee-item">
+          <svg class="icon-svg icon-sm" viewBox="0 0 24 24"><path d="M12 3l2.6 5.3L20.5 9l-4.2 4.1 1 5.9L12 16.2 6.7 19l1-5.9L3.5 9l5.9-.7L12 3z"/></svg>
+          <span>إشراف وتقديم:</span>
+          <span class="marquee-teacher">ميس مروه رجب</span>
+        </span>
+        <span class="marquee-sep">✦</span>
+        <span class="marquee-item">
+          <svg class="icon-svg icon-sm" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span>بنك تقييمات التاريخ الرسمي • الصف الأول الثانوي (الترم الأول)</span>
+        </span>
+        <span class="marquee-sep">✦</span>
+        <span class="marquee-item">
+          <svg class="icon-svg icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+          <span>الأسابيع (1 – 13) • 195 سؤال اختيار + 40 سؤال مقالي</span>
+        </span>
+        <span class="marquee-sep">✦</span>
+        <span class="marquee-item">
+          <svg class="icon-svg icon-sm" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          <span>مع ميس مروه رجب نحو التفوق والدرجة النهائية في التاريخ</span>
+        </span>
+        <span class="marquee-sep">✦</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- الترويسة الرئيسية للبنك -->
+    <header class="hero-header">
+      <div class="hero-badge-top">
+        <svg class="icon-svg icon-sm" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <span>إشراف وتقديم: ميس مروه رجب • أولى ثانوي (الترم الأول)</span>
+      </div>
+      <h1>
+        <svg class="icon-svg icon-lg" viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/><path d="M9 10h.01"/><path d="M15 10h.01"/></svg>
+        <span>بنك تقييمات التاريخ الرسمي — الصف الأول الثانوي</span>
+      </h1>
+      <p>جميع أسئلة كتاب التقييمات الأسبوعية (الأسابيع 1 إلى 13) • 195 سؤال اختيار من متعدد + 40 سؤال مقالي بالإجابات النموذجية والتفسيرات الكاملة</p>
+    </header>
+
+    <!-- أزرار التبديل بين الاختيار من متعدد والأسئلة المقالية -->
+    <div class="mode-switch">
+      <button class="mode-btn active" id="btnModeMcq" onclick="switchMode('mcq')">
+        <svg class="icon-svg" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 12l2.5 2.5L16 9"/></svg>
+        <span>أسئلة الاختيار من متعدد (195 سؤال)</span>
+      </button>
+      <button class="mode-btn" id="btnModeEssay" onclick="switchMode('essay')">
+        <svg class="icon-svg" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+        <span>الأسئلة المقالية بالإجابات النموذجية (40 سؤال)</span>
+      </button>
+    </div>
+
+    <!-- فلاتر الأسابيع ونوع التقييم ومربع البحث -->
+    <div class="filters-box">
+      <div class="filters-grid">
+        <div class="field-wrap">
+          <span class="field-icon">
+            <svg class="icon-svg icon-sm" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </span>
+          <select class="filter-control" id="weekFilter" aria-label="اختر الأسبوع" onchange="renderContent()">
+            <option value="all">كل الأسابيع (من الأسبوع 1 إلى الأسبوع 13)</option>
+            <option value="1">الأسبوع 1: مفهوم الحضارة وانتقال الحضارات</option>
+            <option value="2">الأسبوع 2: أهمية دراسة التاريخ والعصور التاريخية</option>
+            <option value="3">الأسبوع 3: مصادر دراسة الحضارات (المصادر الأولية)</option>
+            <option value="4">الأسبوع 4: مصادر دراسة الحضارات (المصادر الثانوية)</option>
+            <option value="5">الأسبوع 5: عوامل قيام الحضارة (حتى الثروات المعدنية)</option>
+            <option value="6">الأسبوع 6: عوامل قيام الحضارة (من الثروات المعدنية لنهاية الدرس)</option>
+            <option value="7">الأسبوع 7: ملامح تاريخ مصر (حتى نهاية الدولة الوسطى)</option>
+            <option value="8">الأسبوع 8: ملامح تاريخ مصر (من الانتقال الثاني لنهاية الدرس)</option>
+            <option value="9">الأسبوع 9: الحياة الاقتصادية (الزراعة والصناعة)</option>
+            <option value="10">الأسبوع 10: الحياة الاقتصادية (التجارة حتى نهاية الدرس)</option>
+            <option value="11">الأسبوع 11: الحياة السياسية والإدارية (الوحدة وعناصر الحكم)</option>
+            <option value="12">الأسبوع 12: الحياة السياسية والإدارية (الحكام والشعب والجيش)</option>
+            <option value="13">الأسبوع 13: الحياة الاجتماعية في مصر القديمة</option>
+          </select>
+        </div>
+
+        <div class="field-wrap">
+          <span class="field-icon">
+            <svg class="icon-svg icon-sm" viewBox="0 0 24 24"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+          </span>
+          <select class="filter-control" id="typeFilter" aria-label="اختر نوع التقييم" onchange="renderContent()">
+            <option value="all">كل أنواع التقييمات (حصة + واجب + تقييم أسبوعي)</option>
+            <option value="ورقة عمل الحصة">ورقة عمل الحصة</option>
+            <option value="الواجب المنزلي">الواجب المنزلي</option>
+            <option value="التقييم">التقييمات الأسبوعية (المجموعات 1 و 2 و 3)</option>
+          </select>
+        </div>
+
+        <div class="field-wrap">
+          <span class="field-icon">
+            <svg class="icon-svg icon-sm" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </span>
+          <input class="filter-control" type="text" id="searchInput" placeholder="ابحث بكلمة داخل الأسئلة..." aria-label="ابحث بكلمة داخل الأسئلة" oninput="renderContent()" />
+        </div>
+      </div>
+    </div>
+
+    <!-- شريط الإحصائيات والنتيجة والتقدم -->
+    <div class="stats-bar" id="statsBar">
+      <div class="stats-top">
+        <div class="stat-group">
+          <span class="stat-label">
+            <svg class="icon-svg icon-sm" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+            <span>عدد الأسئلة المعروضة:</span>
+          </span>
+          <span id="totalCount" class="badge">0</span>
+        </div>
+
+        <div class="stat-group" id="mcqProgressBox">
+          <span class="stat-label">
+            <svg class="icon-svg icon-sm" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            <span>تم الحل:</span>
+            <strong id="answeredCount" class="text-white">0</strong>
+          </span>
+          <span id="scoreDisplay" class="badge badge-success">0 / 0</span>
+        </div>
+      </div>
+
+      <div class="progress-track" id="mcqProgressBarWrap" title="نسبة إتمام الأسئلة المعروضة">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <!-- حاوية عرض الأسئلة -->
+    <div id="contentContainer"></div>
+
+    <!-- أزرار التحكم -->
+    <div class="actions">
+      <button class="btn-main" onclick="resetQuiz()">
+        <svg class="icon-svg" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+        <span>إعادة تصفير الإجابات</span>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // بيانات أسئلة الاختيار من متعدد الكاملة (195 سؤال)
+    const mcqData = [{"week": 1, "lesson": "الحضارة والتاريخ (مفهوم الحضارة - انتقال الحضارات)", "type": "ورقة عمل الحصة", "q": "ارتبط الهدف الرئيسي الذي من أجله نشأت الحضارات على سطح الأرض بـ .......", "options": ["تطور النظام السياسي", "التعمير الأمثل للكون", "إزالة الفوارق الطبقية", "إنهاء الخلافات سلمياً"], "answer": 1, "exp": "الغاية الأساسية من وجود الإنسان على الأرض ونشأة الحضارات هي تعمير الكون الذي يعيش فيه."}, {"week": 1, "lesson": "الحضارة والتاريخ (مفهوم الحضارة - انتقال الحضارات)", "type": "ورقة عمل الحصة", "q": "غادرت الحضارة الإنسانية أوروبا واستقرت مرة أخرى في بلاد الشرق خلال العصور .......", "options": ["القديمة", "الوسطى", "الحديثة", "المعاصرة"], "answer": 1, "exp": "بعد سقوط الإمبراطورية الرومانية انتقلت الحضارة إلى الشرق واستقرت فيه نحو ألف عام على يد الحضارة الإسلامية خلال العصور الوسطى."}, {"week": 1, "lesson": "الحضارة والتاريخ (مفهوم الحضارة - انتقال الحضارات)", "type": "ورقة عمل الحصة", "q": "أهم ما يميز حضارات العالم القديم .......", "options": ["الهوية الثقافية", "العزلة الحضارية", "الصراع والصدام", "عدم الاقتباس"], "answer": 0, "exp": "تتواصل الحضارات دون أن تفقد كل حضارة هويتها الثقافية وخصوصيتها العقائدية."}, {"week": 1, "lesson": "الحضارة والتاريخ (مفهوم الحضارة - انتقال الحضارات)", "type": "الواجب المنزلي", "q": "أي مما يأتي يتعارض وجوده مع تطور الإنتاج الحضاري والثقافي للإنسان؟", "options": ["الاضطرابات", "التواصل", "الاستقرار", "التمدن"], "answer": 0, "exp": "وفقاً لـ ول ديورانت، تبدأ الحضارة حيث ينتهي الاضطراب والقلق، فوجود الاضطرابات يعيق الإبداع."}, {"week": 1, "lesson": "الحضارة والتاريخ (مفهوم الحضارة - انتقال الحضارات)", "type": "الواجب المنزلي", "q": "وجه الشبه بين عوامل قيام الحضارة المصرية والحضارة العراقية القديمة تمثل في .......", "options": ["النشاط الاقتصادي", "القدرة العسكرية", "السيطرة الاستعمارية", "التفوق العلمي"], "answer": 0, "exp": "كلاهما حضارتان زراعيتان قامتا في أحواض الأنهار (النيل في مصر، ودجلة والفرات في العراق)."}, {"week": 1, "lesson": "الحضارة والتاريخ (مفهوم الحضارة - انتقال الحضارات)", "type": "الواجب المنزلي", "q": "بقراءة خريطة العالم القديم نجد أن نشأة الحضارة في القارة الأوروبية كانت في مناطقها .......", "options": ["الشمالية", "الشرقية", "الجنوبية", "الغربية"], "answer": 2, "exp": "نشأت حضارتا اليونان والرومان في جنوب أوروبا المطلة على البحر المتوسط."}, {"week": 1, "lesson": "الحضارة والتاريخ (مفهوم الحضارة - انتقال الحضارات)", "type": "التقييم الأسبوعي - المجموعة 1", "q": "ثمرة أي مجهود يقوم به الإنسان نتيجة تفاعله مع البيئة يطلق عليه .......", "options": ["استنساخ", "حضارة", "تاريخ", "تقدم"], "answer": 1, "exp": "هذا هو التعريف العلمي للحضارة لتحسين ظروف حياته مادياً ومعنوياً وتعمير الكون."}, {"week": 1, "lesson": "الحضارة والتاريخ (مفهوم الحضارة - انتقال الحضارات)", "type": "التقييم الأسبوعي - المجموعة 1", "q": "تمايزت كل حضارة عن الحضارة الأخرى من حضارات العالم بـ .......", "options": ["موقع جغرافي", "اعتدال المناخ", "سهولة الاتصال", "الموروث العقائدي"], "answer": 3, "exp": "تتميز كل حضارة عن غيرها بالهوية الثقافية والخصوصية العقائدية (الموروث العقائدي)."}, {"week": 1, "lesson": "الحضارة والتاريخ (مفهوم الحضارة - انتقال الحضارات)", "type": "التقييم الأسبوعي - المجموعة 1", "q": "استقرت الحضارة الإنسانية بعد أن تركت بلاد الشرق (في العصور القديمة) في .......", "options": ["شرق آسيا", "قارة أوروبا", "سواحل الأمريكتين", "غرب إفريقيا"], "answer": 1, "exp": "انتقلت الحضارة من الشرق القديم إلى الغرب في قارة أوروبا متمثلة في حضارتي اليونان والرومان."}, {"week": 1, "lesson": "الحضارة والتاريخ (مفهوم الحضارة - انتقال الحضارات)", "type": "التقييم الأسبوعي - المجموعة 2", "q": "«إذا ما أمن الإنسان الخوف، تحررت في نفسه دوافع التطلع، وعوامل الإبداع والإنشاء» عندما تتحقق تلك المقولة لـ ويل ديورانت يستطيع الإنسان صنع .......", "options": ["التاريخ", "الحضارة", "البيئة", "الدوافع"], "answer": 1, "exp": "يربط ول ديورانت بين التحرر من الخوف والاستقرار وبين قدرة الإنسان على الإبداع وصنع الحضارة."}, {"week": 1, "lesson": "الحضارة والتاريخ (مفهوم الحضارة - انتقال الحضارات)", "type": "التقييم الأسبوعي - المجموعة 2", "q": "أولى خطوات بناء معظم الحضارات القديمة في العالم كانت .......", "options": ["بناء المعابد", "اكتشاف المعادن", "معرفة الكتابة", "معرفة الزراعة"], "answer": 3, "exp": "معرفة الإنسان للزراعة أدت إلى استقراره وبناء القرى والمدن ومن ثم قيام الحضارة."}, {"week": 1, "lesson": "الحضارة والتاريخ (مفهوم الحضارة - انتقال الحضارات)", "type": "التقييم الأسبوعي - المجموعة 2", "q": "استقرت الحضارة الإنسانية لمدة ألف عام خلال العصور الوسطى ببلاد الشرق على يد .......", "options": ["الفراعنة", "البابليين", "المسلمين", "الفرس"], "answer": 2, "exp": "ازدهرت الحضارة الإسلامية في الشرق لما يقرب من ألف عام خلال العصور الوسطى."}, {"week": 1, "lesson": "الحضارة والتاريخ (مفهوم الحضارة - انتقال الحضارات)", "type": "التقييم الأسبوعي - المجموعة 3", "q": "انتشرت الحضارة الغربية في أنحاء العالم كنتيجة لـ .......", "options": ["تفوقها الحضاري", "موقعها المتميز", "سهولة التواصل", "السيطرة العسكرية"], "answer": 0, "exp": "انتقلت الحضارة إلى الغرب الحديث واستقرت به نتيجة تفوقه العلمي والتكنولوجي والحضاري."}, {"week": 1, "lesson": "الحضارة والتاريخ (مفهوم الحضارة - انتقال الحضارات)", "type": "التقييم الأسبوعي - المجموعة 3", "q": "«إقامة العديد من المشروعات الكبرى الآن بمصر والتي تتبناها الحكومة المصرية لم تكن لتتم وتظهر للعلن إلا إذا التزمنا بمفهوم الحضارة عند ول ديورانت» يؤكد ذلك توافر .......", "options": ["الاستقرار وتحقيق الأمن", "التواصل مع العالم الخارجي", "الاستفادة من خبرات السابقين", "إبراز القدوة الحسنة للناس"], "answer": 0, "exp": "ول ديورانت ربط قيام الحضارة والمشروعات الكبرى بتوافر الأمن والاستقرار وانتهاء الاضطراب."}, {"week": 1, "lesson": "الحضارة والتاريخ (مفهوم الحضارة - انتقال الحضارات)", "type": "التقييم الأسبوعي - المجموعة 3", "q": "إذا ما أمن الإنسان الخوف وتحررت في نفسه دوافع التطلع وعوامل الإبداع والإنشاء نتج عن ذلك .......", "options": ["صراعه مع الآخرين", "تفاعله مع بيئته", "فقدانه لهويته", "ابتعاده عن التعصب"], "answer": 1, "exp": "تحرر دوافع الإبداع يدفع الإنسان للتفاعل الإيجابي مع بيئته وتعميرها."}, {"week": 2, "lesson": "الحضارة والتاريخ (أهمية دراسة التاريخ - العصور التاريخية)", "type": "ورقة عمل الحصة", "q": "«العالم لم يقم على يد حضارة واحدة أو عنصر واحد أو لغة واحدة» العبارة السابقة تؤكد ضرورة .......", "options": ["الابتعاد عن التعصب", "استخلاص العبر والدروس", "إبراز القدوة الصالحة", "تنمية الشعور بالمسؤولية"], "answer": 0, "exp": "إدراك أن كل أمة شاركت بنصيب في بناء الحضارة يبعد الإنسان عن التعصب لعنصر أو حضارة واحدة."}, {"week": 2, "lesson": "الحضارة والتاريخ (أهمية دراسة التاريخ - العصور التاريخية)", "type": "ورقة عمل الحصة", "q": "وجه الشبه بين سمات العصور الحديثة والتاريخ المعاصر يكمن في .......", "options": ["الهبوط على سطح القمر", "الثورة المعلوماتية", "انتشار الحروب", "ظهور الديانات السماوية"], "answer": 2, "exp": "شهدت العصور الحديثة حروب التوسع والاستعمار، وشهد التاريخ المعاصر الحروب العالمية المدمرة."}, {"week": 2, "lesson": "الحضارة والتاريخ (أهمية دراسة التاريخ - العصور التاريخية)", "type": "ورقة عمل الحصة", "q": "أي من الآتي يُعد أحد مظاهر العصور القديمة؟", "options": ["انتشار المسيحية", "فتح القسطنطينية", "تسجيل التاريخ", "الفتوحات الإسلامية"], "answer": 2, "exp": "بدأت العصور القديمة باكتشاف الإنسان للكتابة وتسجيل التاريخ في أواخر الألف الرابعة قبل الميلاد."}, {"week": 2, "lesson": "الحضارة والتاريخ (أهمية دراسة التاريخ - العصور التاريخية)", "type": "الواجب المنزلي", "q": "حملت العصور الحديثة في طياتها بشكل واضح العديد من الأحداث التي اتسمت بالسمة .......", "options": ["الدينية", "الاقتصادية", "الأدبية", "الاجتماعية"], "answer": 1, "exp": "ظهرت في العصور الحديثة الثورة الصناعية وحركة الكشوف الجغرافية والاستعمار بحثاً عن المواد الخام والأسواق (سمة اقتصادية)."}, {"week": 2, "lesson": "الحضارة والتاريخ (أهمية دراسة التاريخ - العصور التاريخية)", "type": "الواجب المنزلي", "q": "«من قرأ التاريخ زاد عقله وأضاف عمراً إلى عمره» نستدل من هذه العبارة على .......", "options": ["البعد عن التعصب", "تنمية الشعور بالمسؤولية", "ضرورة التقدم العلمي", "أهمية دراسة التاريخ"], "answer": 3, "exp": "تعبر المقولة (للإمام أبي حنيفة) عن القيمة العظيمة وأهمية دراسة علم التاريخ."}, {"week": 2, "lesson": "الحضارة والتاريخ (أهمية دراسة التاريخ - العصور التاريخية)", "type": "الواجب المنزلي", "q": "أي من العصور التاريخية نشأت خلالها الحضارات الكبرى في بلاد الشرق؟", "options": ["القديمة", "الوسطى", "الحديثة", "المعاصرة"], "answer": 0, "exp": "قامت حضارات الشرق القديم (مصر، العراق، فينيقيا، بلاد فارس) خلال العصور القديمة."}, {"week": 2, "lesson": "الحضارة والتاريخ (أهمية دراسة التاريخ - العصور التاريخية)", "type": "التقييم الأسبوعي - المجموعة 1", "q": "أي العصور التاريخية الآتية ينطبق عليه عصر المتناقضات؟", "options": ["العصور القديمة", "العصور الوسطى", "العصور الحديثة", "التاريخ المعاصر"], "answer": 3, "exp": "التاريخ المعاصر جمع بين الإيجابيات العظيمة (التحرر من الاستعمار، الثورة المعلوماتية، الهبوط على القمر) والسلبيات المدمرة (الحروب العالمية، التلوث، الأوبئة)."}, {"week": 2, "lesson": "الحضارة والتاريخ (أهمية دراسة التاريخ - العصور التاريخية)", "type": "التقييم الأسبوعي - المجموعة 1", "q": "«أمامك صورة تظهر العناية والمحافظة على التراث البشري (ترميم آثار مصرية)» أي من قيم دراسة التاريخ نستنتجها من الصورة؟", "options": ["استخلاص العبر", "إبراز القدوة الصالحة", "تنمية الشعور بالمسؤولية", "البعد عن التعصب"], "answer": 2, "exp": "تنمية الشعور بالمسؤولية تدفع الإنسان للمحافظة على المكاسب والممتلكات والآثار التي حققها المجتمع."}, {"week": 2, "lesson": "الحضارة والتاريخ (أهمية دراسة التاريخ - العصور التاريخية)", "type": "التقييم الأسبوعي - المجموعة 1", "q": "أي من الآتي يخرج عن مميزات وملامح العصور الوسطى؟", "options": ["قيام النظام الإقطاعي بأوروبا", "ظهور الإسلام وانتشار فتوحاته", "قيام حركة الكشوف الجغرافية", "سيطرة الكنيسة الكاثوليكية على أوروبا"], "answer": 2, "exp": "حركة الكشوف الجغرافية من ملامح العصور الحديثة وليست الوسطى."}, {"week": 2, "lesson": "الحضارة والتاريخ (أهمية دراسة التاريخ - العصور التاريخية)", "type": "التقييم الأسبوعي - المجموعة 2", "q": "«شعار المبادرة الرئاسية حياة كريمة الذي شارك فيه أبناء المجتمع المصري لتنمية القرى الفقيرة» تدل تلك المشاركة على الاستفادة من التاريخ في .......", "options": ["إبراز القدوات الحسنة", "الابتعاد عن التعصب", "تنمية الشعور بالمسؤولية", "استخلاص العبر"], "answer": 2, "exp": "المشاركة المجتمعية في حل مشكلات المجتمع وتنميته تعكس تنمية الشعور بالمسؤولية."}, {"week": 2, "lesson": "الحضارة والتاريخ (أهمية دراسة التاريخ - العصور التاريخية)", "type": "التقييم الأسبوعي - المجموعة 2", "q": "«قسم المؤرخون التاريخ إلى أربع عصور تاريخية» بتحليل سمات تلك العصور الأربعة نجد أن المؤرخين اعتمدوا عند بدء كل عصر على .......", "options": ["المتغيرات الطبيعية", "ظهور الديانات", "الصراعات السياسية", "التطورات الاقتصادية"], "answer": 2, "exp": "فواصل العصور هي أحداث سياسية وعسكرية كبرى (سقوط روما، فتح القسطنطينية، قيام الحرب العالمية الأولى) باستثناء بداية العصور القديمة بالكتابة."}, {"week": 2, "lesson": "الحضارة والتاريخ (أهمية دراسة التاريخ - العصور التاريخية)", "type": "التقييم الأسبوعي - المجموعة 2", "q": "يخرج عن أهمية دراسة علم التاريخ .......", "options": ["تهذيب النفس البشرية وقبول الآخر", "المضي قدماً للأمام وحل المشكلات", "إدراك قيمة حضارة الآخرين في التقدم", "السعي لفرض الهيمنة والنفوذ بالعالم"], "answer": 3, "exp": "دراسة التاريخ تدعو للتواضع والبعد عن التعصب وليس فرض الهيمنة على العالم."}, {"week": 2, "lesson": "الحضارة والتاريخ (أهمية دراسة التاريخ - العصور التاريخية)", "type": "التقييم الأسبوعي - المجموعة 3", "q": "تزامن اكتشاف الإنسان للزراعة مع .......", "options": ["استخدام النار", "قيام ثورة صناعية", "سيادة الإقطاع", "معرفة الكتابة"], "answer": 3, "exp": "في أواخر الألف الرابعة ق.م عرف الإنسان الزراعة والاستقرار ومعرفة الكتابة التي بدأت بها العصور القديمة."}, {"week": 2, "lesson": "الحضارة والتاريخ (أهمية دراسة التاريخ - العصور التاريخية)", "type": "التقييم الأسبوعي - المجموعة 3", "q": "ظهر التفوق الحضاري لبلاد الشرق على أوروبا خلال العصور .......", "options": ["القديمة والمعاصرة", "الوسطى والحديثة", "الحديثة والمعاصرة", "القديمة والوسطى"], "answer": 3, "exp": "تفوق الشرق في العصور القديمة (حضارات مصر والعراق وفينيقيا) وفي العصور الوسطى (الحضارة الإسلامية)."}, {"week": 2, "lesson": "الحضارة والتاريخ (أهمية دراسة التاريخ - العصور التاريخية)", "type": "التقييم الأسبوعي - المجموعة 3", "q": "أي من الآتي يخرج عن ملامح العصور المعاصرة؟", "options": ["تفشي الأمراض المدمرة", "اندلاع الحروب العالمية", "قيام الثورة الصناعية", "الهبوط على سطح القمر"], "answer": 2, "exp": "قيام الثورة الصناعية من سمات العصور الحديثة أما العصور المعاصرة فشهدت الثورة المعلوماتية والتكنولوجية."}, {"week": 3, "lesson": "مصادر دراسة الحضارات (المصادر الأولية)", "type": "ورقة عمل الحصة", "q": "«الحاجة أم الاختراع» حكمة طبقها المصريون القدماء باستخدامهم .......", "options": ["البرديات", "النقوش", "الأساطير", "الأوستراكا"], "answer": 3, "exp": "لارتفاع أسعار ورق البردي وصعوبة حصول الطبقة الوسطى والفقيرة عليه، ابتكروا استخدام كسرات الفخار (الأوستراكا) كبديل."}, {"week": 3, "lesson": "مصادر دراسة الحضارات (المصادر الأولية)", "type": "ورقة عمل الحصة", "q": "أي مما يأتي نستدل منه على تقدم المصريين القدماء في العلوم الطبيعية؟", "options": ["صلاية نعرمر", "بردية إيبرس", "لوحة أبيدوس", "حجر باليرمو"], "answer": 1, "exp": "بردية إيبرس أقدم مخطوطة علمية في الطب والتشريح وصناعة الدواء (علوم طبيعية)."}, {"week": 3, "lesson": "مصادر دراسة الحضارات (المصادر الأولية)", "type": "ورقة عمل الحصة", "q": "المادة الوثائقية المكتوبة والتي تُعد مصدراً خصباً للكثير من جوانب الحضارة المختلفة يطلق عليها .......", "options": ["الأوستراكا", "المسكوكات", "البرديات", "النقوش"], "answer": 2, "exp": "البرديات هي المادة الوثائقية المكتوبة على لفائف مصنوعة من نبات البردي."}, {"week": 3, "lesson": "مصادر دراسة الحضارات (المصادر الأولية)", "type": "الواجب المنزلي", "q": "نستطيع التعرف على بعض المعلومات عن الحالة الاقتصادية والأحداث السياسية للحضارة المصرية القديمة من خلال .......", "options": ["النقود والمسكوكات", "الأساطير", "الكتابات الدينية", "الأوستراكا"], "answer": 0, "exp": "النقود والمسكوكات تحدد الحالة الاقتصادية (من خلال نوع المعدن ووزنه) والأحداث السياسية (من صور الملوك وتواريخ الحكم)."}, {"week": 3, "lesson": "مصادر دراسة الحضارات (المصادر الأولية)", "type": "الواجب المنزلي", "q": "«القدرة على إيجاد البدائل» مقولة طبقها المصري القديم عند استخدامه .......", "options": ["البرديات", "النقود", "الأوستراكا", "التماثيل"], "answer": 2, "exp": "استخدم الأوستراكا كبديل رخيص ومتوفر لورق البردي."}, {"week": 3, "lesson": "مصادر دراسة الحضارات (المصادر الأولية)", "type": "الواجب المنزلي", "q": "(الأهرام - التماثيل - التمائم - المعابد) الرابطة المشتركة التي تجمع بينهم أنهم يتم تصنيفهم على أنهم .......", "options": ["مصادر ثانوية لدراسة التاريخ", "آثار توثق الوحدة التاريخية بمصر", "مصادر أساسية لدراسة الحضارة", "نتاج لعلوم الطبقة المتوسطة المصرية"], "answer": 2, "exp": "كلها بقايا أثرية معاصرة للأحداث وتُعد من المصادر الأولية (الأساسية) لدراسة الحضارات."}, {"week": 3, "lesson": "مصادر دراسة الحضارات (المصادر الأولية)", "type": "التقييم الأسبوعي - المجموعة 1", "q": "أي من الآتي تُعد أحد نتائج توافر التربة الفيضية في مصر القديمة؟", "options": ["المسكوكات", "الأساطير", "الشقفات", "الأهرامات"], "answer": 2, "exp": "التربة الفيضية وفرت الطمي اللازم لصناعة الفخار، ومن كسرات الفخار ظهرت الشقفات (الأوستراكا)."}, {"week": 3, "lesson": "مصادر دراسة الحضارات (المصادر الأولية)", "type": "التقييم الأسبوعي - المجموعة 1", "q": "تمثل الصورة المقابلة إحدى البرديات المصرية، من خلالها نستنتج أن البرديات أكثر دقة في معلوماتها كمصدر تاريخي من .......", "options": ["حجر باليرمو", "صلاية نعرمر", "كتابات مانيتون", "قصة إيزيس وأوزوريس"], "answer": 3, "exp": "البرديات مصدر أولي معاصر للحدث، أما قصة إيزيس وأوزوريس فأسطورة (مصدر ثانوي يميل للمبالغة والخيال)."}, {"week": 3, "lesson": "مصادر دراسة الحضارات (المصادر الأولية)", "type": "التقييم الأسبوعي - المجموعة 1", "q": "يخرج عن الأهمية التاريخية لحجر باليرمو كمصدر لدراسة الحضارات معرفة .......", "options": ["الأحداث الحربية في الدولة القديمة", "أسماء ملوك الأسرة الثالثة المصرية", "ملوك مصر في عصر ما قبل الأسرات", "تقدم المصريين القدماء في علوم الطب"], "answer": 3, "exp": "حجر باليرمو يسجل أسماء من حكموا مصر منذ ما قبل الأسرات وحتى ثالث ملوك الأسرة الخامسة وأهم الحروب والمعابد، ولا يتناول الطب."}, {"week": 3, "lesson": "مصادر دراسة الحضارات (المصادر الأولية)", "type": "التقييم الأسبوعي - المجموعة 2", "q": "«تُعرف الحضارة بأنها ثمرة أي مجهود يقوم به الإنسان نتيجة تفاعله مع البيئة لتحسين ظروف حياته» أي من الآتي مثل وسيلة سهلة عند المصريين تُستخدم في مختلف أشكال الحياة اليومية؟", "options": ["الأوستراكا", "المسكوكات", "النقوش", "الآثار"], "answer": 0, "exp": "استخدمت الأوستراكا في الحياة اليومية (تحرير الإيصالات، الخطابات، التدريب على الكتابة)."}, {"week": 3, "lesson": "مصادر دراسة الحضارات (المصادر الأولية)", "type": "التقييم الأسبوعي - المجموعة 2", "q": "يمكن لنا معرفة المزيد عن الأثر المقابل (أحد أهرامات الأسرة الرابعة) من خلال الرجوع إلى .......", "options": ["صلاية نعرمر", "قصة الطوفان", "حجر باليرمو", "بردية إيبرس"], "answer": 2, "exp": "حجر باليرمو يوثق أحداثاً تمتد حتى ثالث ملوك الأسرة الخامسة، مما يشمل عصر بناة الأهرام (الأسرة الرابعة)."}, {"week": 3, "lesson": "مصادر دراسة الحضارات (المصادر الأولية)", "type": "التقييم الأسبوعي - المجموعة 2", "q": "استخدام المصري القديم للمقايضة جعلنا نفتقد في بعض الأوقات مصدراً تاريخياً هاماً تمثل في .......", "options": ["الأساطير", "البرديات", "كتابات الفلاسفة", "النقود والمسكوكات"], "answer": 3, "exp": "لم تعرف مصر الفرعونية العملات المسكوكة واعتمدت على المقايضة، لذا لا توجد نقود فرعونية مسكوكة."}, {"week": 3, "lesson": "مصادر دراسة الحضارات (المصادر الأولية)", "type": "التقييم الأسبوعي - المجموعة 3", "q": "تفتقد النقود والمسكوكات قيمتها التاريخية عندما .......", "options": ["تُصنع بوزن خفيف", "تكون من معادن رخيصة", "تكون غير مختومة", "يخف ويمحي رونقها"], "answer": 2, "exp": "النقود والمسكوكات هي قطع معدنية تحمل ختماً من السلطة العامة لضمان وزنها ودرجة نقائها، وبدون الختم تفقد صفتها الرسمية والتاريخية."}, {"week": 3, "lesson": "مصادر دراسة الحضارات (المصادر الأولية)", "type": "التقييم الأسبوعي - المجموعة 3", "q": "يُعد وجه الشبه بين قطع الأوستراكا وصلاية نعرمر كمصدرين من مصادر التاريخ أنهما .......", "options": ["يتميزان بالدقة والموضوعية", "يميلان للمبالغة في تناول الأحداث", "مدون عليهما أعمال الملك أحمس", "مرجع لدراسة الكاريكاتير"], "answer": 0, "exp": "كلاهما من المصادر الأولية المعاصرة للأحداث والتي تتميز بالدقة والموضوعية مقارنة بالمصادر الثانوية."}, {"week": 3, "lesson": "مصادر دراسة الحضارات (المصادر الأولية)", "type": "التقييم الأسبوعي - المجموعة 3", "q": "يمكن معرفة بعض الجوانب المناخية والجغرافية لمصر من خلال كتابات .......", "options": ["مانيتون", "هيرودوت", "أرسطو", "هوميروس"], "answer": 1, "exp": "المؤرخ الإغريقي هيرودوت زار مصر وكتب عنها في الجزء الثاني من كتابه (تمحيص الأخبار) متناولاً جغرافيتها ومدنها وأحداثها."}, {"week": 4, "lesson": "مصادر دراسة الحضارات (المصادر الثانوية)", "type": "ورقة عمل الحصة", "q": "يؤدي التسليم بكل ما يصل إلى أيدينا من مصادر تاريخية دون فحصها إلى الحصول على .......", "options": ["الحقائق التاريخية المؤكدة", "الأبحاث والتجارب الموضوعية", "أحداث تاريخية موثوقة", "معلومات تاريخية غير دقيقة"], "answer": 3, "exp": "يجب نقد وفحص المصادر التاريخية خاصة الثانوية لأن بعضها يعتمد على المبالغة والخيال."}, {"week": 4, "lesson": "مصادر دراسة الحضارات (المصادر الثانوية)", "type": "ورقة عمل الحصة", "q": "تتفق كتابات أفلاطون وقصة الطوفان كمصادر تاريخية في أنها .......", "options": ["تتسم بالدقة في تناول الموضوعات", "تتجنب المبالغة في التفاصيل التاريخية", "من المصادر الثانوية للتاريخ", "معاصرة للأحداث التاريخية"], "answer": 2, "exp": "كتابات الفلاسفة (مثل أفلاطون) والأساطير (مثل قصة الطوفان) تُصنّف ضمن المصادر الثانوية (المراجع)."}, {"week": 4, "lesson": "مصادر دراسة الحضارات (المصادر الثانوية)", "type": "ورقة عمل الحصة", "q": "وجه الارتباط بين المصادر الثانوية والأولية عند تدوين الحدث يكمن في .......", "options": ["اعتماد المصادر الثانوية على الأولية", "رفض كل منهما للآثار كمصدر", "اعتماد كل منهما على الأساطير", "اعتماد المصادر الأولية على الثانوية"], "answer": 0, "exp": "المصادر الثانوية (المراجع) هي مؤلفات كُتبت بعد مرور سنوات من وقوع الحدث واعتمدت في كتابتها على المصادر الأولية."}, {"week": 4, "lesson": "مصادر دراسة الحضارات (المصادر الثانوية)", "type": "الواجب المنزلي", "q": "أي من حضارات العالم القديم كان لكتابات الشعراء والفلاسفة دور في توثيق كثير من المعلومات التاريخية عنها؟", "options": ["الحضارة الفرعونية", "الحضارة العراقية", "حضارة اليونان", "حضارة الرومان"], "answer": 2, "exp": "اشتهرت بلاد اليونان (الإغريق) بالفلاسفة (سقراط، أفلاطون، أرسطو) والشعراء مثل هوميروس صاحب الإلياذة والأوديسة."}, {"week": 4, "lesson": "مصادر دراسة الحضارات (المصادر الثانوية)", "type": "الواجب المنزلي", "q": "أي من الآتي يُعد مصدراً ثانوياً لتاريخ مصر القديم؟", "options": ["حجر باليرمو", "المسكوكات", "الإلياذة والأوديسة", "قصة إيزيس وأوزوريس"], "answer": 3, "exp": "أسطورة إيزيس وأوزوريس من التراث الشعبي والأساطير الخاصة بمصر القديمة (مصدر ثانوي)."}, {"week": 4, "lesson": "مصادر دراسة الحضارات (المصادر الثانوية)", "type": "الواجب المنزلي", "q": "يخرج عن وجه الشبه بين المصادر الأولية والمصادر الثانوية .......", "options": ["إنتاج الإنسان لتفاعله مع البيئة", "مصادر لتوثيق المعلومات التاريخية", "دقة المعلومات التاريخية المتداولة", "تتناول النشاط الإنساني على الأرض"], "answer": 2, "exp": "تختلفان في درجة الدقة؛ فالمصادر الأولية أكثر دقة ومعاصرة للحدث، بينما الثانوية قد تفتقد للدقة."}, {"week": 4, "lesson": "مصادر دراسة الحضارات (المصادر الثانوية)", "type": "التقييم الأسبوعي - المجموعة 1", "q": "«تميزت الحضارات عن بعضها البعض في الهوية الثقافية والخصوصية العقائدية» من مصادر دراسة الحضارات التي عبرت عن ذلك .......", "options": ["الأساطير", "كتابات الشعراء", "كتابات الفلاسفة", "النقود والمسكوكات"], "answer": 0, "exp": "الأساطير جزء من التراث الشعبي وتعكس أسلوب حياة الشعوب ومعتقداتها الدينية والثقافية."}, {"week": 4, "lesson": "مصادر دراسة الحضارات (المصادر الثانوية)", "type": "التقييم الأسبوعي - المجموعة 1", "q": "إذا أردنا دراسة جوانب الحضارة الإغريقية القديمة سواء السياسية والاقتصادية يمكن الاعتماد على .......", "options": ["كتابات مانيتون", "قصة الطوفان", "الإلياذة والأوديسة", "بردية إيبرس"], "answer": 2, "exp": "ملحمتا الإلياذة والأوديسة للشاعر هوميروس مصدر تاريخي يستقى منه المعلومات السياسية والاقتصادية والحضارية لبلاد الإغريق."}, {"week": 4, "lesson": "مصادر دراسة الحضارات (المصادر الثانوية)", "type": "التقييم الأسبوعي - المجموعة 1", "q": "أي من الآتي يمثل موروثاً تاريخياً عن حضارة العراق القديمة؟", "options": ["الإلياذة والأوديسة", "إيزيس وأوزوريس", "قصة الطوفان", "كتابات مانيتون"], "answer": 2, "exp": "قصة الطوفان من الأساطير الشهيرة في حضارة بلاد العراق القديم (بلاد الرافدين)."}, {"week": 4, "lesson": "مصادر دراسة الحضارات (المصادر الثانوية)", "type": "التقييم الأسبوعي - المجموعة 2", "q": "يُعتبر الفارق الجوهري بين المصادر الأولية والمراجع هو .......", "options": ["المادة المستخدمة", "الفترة الزمنية", "التفاعل مع البيئة", "الأحداث التاريخية"], "answer": 1, "exp": "المصادر الأولية كُتبت أو نُقشت زمن وقوع الحدث، أما المراجع فكُتبت بعد مرور سنوات عديدة من وقوع الحدث."}, {"week": 4, "lesson": "مصادر دراسة الحضارات (المصادر الثانوية)", "type": "التقييم الأسبوعي - المجموعة 2", "q": "تتفق أسطورة إيزيس وأوزوريس مع صلاية نعرمر أن كلاهما .......", "options": ["يوثقان لحضارة اليونان", "من المصادر الأولية الدقيقة", "تتسمان بالمبالغة والغموض", "يقدمان معلومات عن الحضارة المصرية القديمة"], "answer": 3, "exp": "رغم اختلاف تصنيفهما (أولي وثانوي)، كلاهما مصدر للمعلومات عن الحضارة المصرية القديمة."}, {"week": 4, "lesson": "مصادر دراسة الحضارات (المصادر الثانوية)", "type": "التقييم الأسبوعي - المجموعة 2", "q": "عبرت بعض المصادر الثانوية عن التراث الروحي والأدبي عند بعض الحضارات الشرقية ومنها .......", "options": ["قصة الطوفان", "كتاب الإلياذة والأوديسة", "الأوستراكا", "حجر باليرمو"], "answer": 0, "exp": "قصة الطوفان أسطورة عراقية قديمة تعبر عن التراث الروحي والأدبي لحضارات الشرق القديم."}, {"week": 4, "lesson": "مصادر دراسة الحضارات (المصادر الثانوية)", "type": "التقييم الأسبوعي - المجموعة 3", "q": "عند دراسة الجوانب الاقتصادية للحضارة الإغريقية القديمة يمكن الاعتماد على .......", "options": ["كتابات مانيتون", "الأوستراكا", "كتابات الشعراء", "البرديات"], "answer": 2, "exp": "كتابات الشعراء مثل هوميروس (الإلياذة والأوديسة) توفر معلومات اقتصادية وسياسية عن بلاد الإغريق."}, {"week": 4, "lesson": "مصادر دراسة الحضارات (المصادر الثانوية)", "type": "التقييم الأسبوعي - المجموعة 3", "q": "أي من الآتي يخرج عن كونه أحد المصادر الثانوية؟", "options": ["كتابات الفلاسفة", "كتابات المؤرخين", "كتابات الشعراء", "الأساطير"], "answer": 1, "exp": "كتابات المؤرخين القدماء (مثل هيرودوت ومانيتون) تُصنّف ضمن المصادر الأولية لدراسة الحضارات."}, {"week": 4, "lesson": "مصادر دراسة الحضارات (المصادر الثانوية)", "type": "التقييم الأسبوعي - المجموعة 3", "q": "تُصنّف المقالات العلمية كأحد أنواع المصادر الثانوية لكتابات التاريخ نتيجة .......", "options": ["افتقادها للدقة التاريخية", "اعتمادها على المصادر الأولية", "الميل للمبالغة في الكتابة", "تختص بموضوع واحد دون غيره"], "answer": 1, "exp": "المؤلفات والبحوث والمقالات العلمية الحديثة تُصنّف كمراجع (مصادر ثانوية) لاعتمادها على المصادر الأولية."}, {"week": 5, "lesson": "عوامل قيام الحضارة (حتى الثروات المعدنية)", "type": "ورقة عمل الحصة", "q": "يقول جمال حمدان في كتابه «شخصية مصر»: (مصر حجر الزاوية في الثلاثية القارية التي يتألف منها العالم القديم...) نستنتج أن العامل الأقوى من وجهة نظر د. جمال حمدان في تكوين شخصية مصر المتميزة هو .......", "options": ["الحدود الطبيعية", "وفرة الصخور والمعادن", "تنوع المناخ", "الموقع الجغرافي"], "answer": 3, "exp": "الثلاثية القارية هي قارات العالم القديم الثلاث (آسيا وأفريقيا وأوروبا)، وتقع مصر في قلبها وملتقاها."}, {"week": 5, "lesson": "عوامل قيام الحضارة (حتى الثروات المعدنية)", "type": "ورقة عمل الحصة", "q": "أعظم قيمة لنهر النيل في حياة المصريين القدماء كانت من الناحية .......", "options": ["الاقتصادية", "الأدبية", "الأمنية", "الاجتماعية"], "answer": 3, "exp": "علمهم النيل الوحدة والتضامن والتكافل والتكامل والتواصل فيما بينهم ومع الآخرين (قيم اجتماعية)."}, {"week": 5, "lesson": "عوامل قيام الحضارة (حتى الثروات المعدنية)", "type": "ورقة عمل الحصة", "q": "ازداد التواصل والالتقاء بين الشعوب والحضارات بفضل .......", "options": ["وجود الأنهار", "قلة وجود الموانع الطبيعية", "تنوع المناخ", "وفرة الصخور والمعادن"], "answer": 1, "exp": "عدم وجود حواجز أو موانع طبيعية تفصل بين حضارات العالم القديم شجع على التقاء الشعوب وتواصلها."}, {"week": 5, "lesson": "عوامل قيام الحضارة (حتى الثروات المعدنية)", "type": "الواجب المنزلي", "q": "ساعدت مخاطر نهر النيل (الفيضان) المصريين القدماء في توحيد جهودهم فتحقق بينهم مبدأ .......", "options": ["التكامل", "التضامن", "الانتشار", "التواصل"], "answer": 1, "exp": "توحيد الجهود لإقامة الجسور والحفاظ على مياه الفيضان حقق مبدأ الوحدة والتضامن."}, {"week": 5, "lesson": "عوامل قيام الحضارة (حتى الثروات المعدنية)", "type": "الواجب المنزلي", "q": "القاسم المشترك بين عوامل قيام الحضارات في بلاد الشرق قديماً .......", "options": ["الأمن والاستقرار", "التحالفات السياسية", "وجود الأنهار", "الحدود الطبيعية"], "answer": 2, "exp": "قامت حضارات الشرق الكبرى على ضفاف الأنهار مثل النيل في مصر ودجلة والفرات في العراق."}, {"week": 5, "lesson": "عوامل قيام الحضارة (حتى الثروات المعدنية)", "type": "الواجب المنزلي", "q": "صارت مصر مدخلاً إلى قلب القارة الأفريقية من خلال .......", "options": ["البحر الأحمر", "البحر المتوسط", "قناة السويس", "نهر النيل"], "answer": 3, "exp": "نهر النيل حمل الحضارة المصرية من الشمال إلى قلب أفريقيا، فكانت مصر بوابة أفريقيا الشمالية."}, {"week": 5, "lesson": "عوامل قيام الحضارة (حتى الثروات المعدنية)", "type": "التقييم الأول", "q": "لنهر النيل العديد من الآثار الهامة في حياة المصريين، ظهر التأثير الاجتماعي لنهر النيل في حياة المصريين من خلال .......", "options": ["تنشيط التجارة بين الشمال والجنوب", "حماية مصر من خطر أعدائها", "إبراز أهمية الوحدة والتضامن", "الحرص على التكامل الاقتصادي"], "answer": 2, "exp": "الوحدة والتضامن والتكافل من القيم الاجتماعية التي اكتسبها المصريون من نهر النيل."}, {"week": 5, "lesson": "عوامل قيام الحضارة (حتى الثروات المعدنية)", "type": "التقييم الأول", "q": "تشابهت الحضارة المصرية مع الحضارة العراقية قديماً في عدة جوانب يخرج عنها .......", "options": ["قيامها في أحواض الأنهار", "كونهما من حضارات الشرق", "الموقع الجغرافي المتوسط", "استخدام البحر الأحمر كوسيلة اتصال"], "answer": 3, "exp": "العراق لا يطل على البحر الأحمر، بل يطل على الخليج العربي."}, {"week": 5, "lesson": "عوامل قيام الحضارة (حتى الثروات المعدنية)", "type": "التقييم الأول", "q": "يخرج عن عوامل قيام الحضارات في العالم القديم أي مما يأتي؟", "options": ["وجود الأنهار", "كفاح الإنسان", "الموقع الجغرافي", "القوة العسكرية"], "answer": 3, "exp": "عوامل قيام الحضارات تشمل: الأنهار، الموقع الجغرافي، المناخ، الموارد الطبيعية، كفاح الإنسان، وقلة الموانع الطبيعية."}, {"week": 5, "lesson": "عوامل قيام الحضارة (حتى الثروات المعدنية)", "type": "التقييم الثاني", "q": "يرجع سر عظمة نهر النيل في مصر إلى أنه حمل الماء والطمي للزراعة كما أنه ساهم في .......", "options": ["تماسك المصريين وتواصلهم بالعالم", "حماية مصر من خطر أعدائها", "المحافظة على الآثار من عوامل الزمن", "توفير أدوات صناعة المصريين لحضاراتهم"], "answer": 0, "exp": "علمهم النيل الوحدة والتضامن والتكامل والتواصل فيما بينهم ومع الآخرين."}, {"week": 5, "lesson": "عوامل قيام الحضارة (حتى الثروات المعدنية)", "type": "التقييم الثاني", "q": "جاء التأثير والتأثر بين مصر وحضارات العالم القديم نتيجة .......", "options": ["الموارد الطبيعية", "اعتدال المناخ", "الموقع المتميز", "الحدود الطبيعية"], "answer": 2, "exp": "موقع مصر الجغرافي المتميز عند ملتقى القارات وإطلالها على بحرين مهمين سهل اتصالها وتأثيرها وتأثرها بالحضارات."}, {"week": 5, "lesson": "عوامل قيام الحضارة (حتى الثروات المعدنية)", "type": "التقييم الثاني", "q": "أي من الآتي عزز الالتقاء والتواصل بين شعوب وحضارات العالم القديم؟", "options": ["قلة الموانع الطبيعية", "وجودها على سواحل واحدة", "ترابطها بأنهار تتلاقى مياهها", "اشتراكها بالظروف السياسية والاقتصادية"], "answer": 0, "exp": "عدم وجود حواجز أو موانع طبيعية بين الحضارات أدى إلى تعزيز الالتقاء والتواصل."}, {"week": 5, "lesson": "عوامل قيام الحضارة (حتى الثروات المعدنية)", "type": "التقييم الثالث", "q": "«الحضارة المصرية - حضارة فينيقيا - حضارة اليونان - حضارة الرومان» العامل المشترك الذي يجمع هذه الحضارات يتمثل في .......", "options": ["الإشراف على مسطح مائي واحد", "كونها من حضارات الشرق القديم", "كونها جزء من حضارات الغرب القديم", "سهولة التواصل الداخلي بين الأقاليم"], "answer": 0, "exp": "جميع هذه الحضارات تشرف على البحر المتوسط، مما جعله بحيرة للتواصل الحضاري."}, {"week": 5, "lesson": "عوامل قيام الحضارة (حتى الثروات المعدنية)", "type": "التقييم الثالث", "q": "يقول د. جمال حمدان في كتابه «شخصية مصر»: «مصر حجر الزاوية في الثلاثية القارية التي يتألف منها العالم القديم...» نستنتج مما سبق أن العامل الأقوى من وجهة نظر د. جمال حمدان في تكوين شخصية مصر المتميزة هو .......", "options": ["الحدود الطبيعية", "وفرة الصخور والمعادن", "تنوع المناخ", "الموقع الجغرافي"], "answer": 3, "exp": "يشير النص بوضوح إلى عبقرية الموقع الجغرافي لمصر بين القارات الثلاث."}, {"week": 5, "lesson": "عوامل قيام الحضارة (حتى الثروات المعدنية)", "type": "التقييم الثالث", "q": "أي من الآتي يخرج عن عوامل قيام الحضارات في بلاد الشرق قديماً؟", "options": ["المناخ الملائم", "الموقع الجغرافي", "الأراضي السهلية", "رأس المال"], "answer": 3, "exp": "اعتمدت حضارات الشرق على العوامل الطبيعية (أنهار، سهول، موقع، مناخ، ثروات) وكفاح الإنسان، وليس رأس المال بالمعنى الحديث."}, {"week": 6, "lesson": "عوامل قيام الحضارة (من الثروات المعدنية إلى نهاية الدرس)", "type": "ورقة عمل الحصة", "q": "في ضوء عبارة د. جمال حمدان عن موقع مصر: أي حدود مصر الطبيعية كانت عبئاً على أمنها واستقرارها؟", "options": ["الجنوبية الغربية", "الشمالية الغربية", "الجنوبية الشرقية", "الشمالية الشرقية"], "answer": 3, "exp": "الحدود الشمالية الشرقية (سيناء وفلسطين) كانت البوابة التي جاءت منها معظم الغزوات الخارجية على مصر (كالهكسوس والآشوريين والفرس)."}, {"week": 6, "lesson": "عوامل قيام الحضارة (من الثروات المعدنية إلى نهاية الدرس)", "type": "ورقة عمل الحصة", "q": "يصعب أن تقوم الحضارة إذا افتقدت الدولة وجود .......", "options": ["مجرى الأنهار", "المناخ المعتدل", "الموقع الجغرافي المتميز", "العنصر البشري النشط"], "answer": 3, "exp": "كفاح الإنسان وتفاعله مع البيئة هو الأساس في قيام أي حضارة، فالموارد وحدها لا تصنع حضارة دون جهد بشري."}, {"week": 6, "lesson": "عوامل قيام الحضارة (من الثروات المعدنية إلى نهاية الدرس)", "type": "ورقة عمل الحصة", "q": "ساعد وجود الجنادل في مجرى النيل جنوب مصر على .......", "options": ["ازدهار التجارة مع الجنوب", "زيادة التواصل الحضاري مع إفريقيا", "تحقيق الأمن القومي لمصر", "توافر الموارد لبناء الحضارة"], "answer": 2, "exp": "الجنادل الصخرية في مجرى النيل جنوباً شكلت درعاً واقياً يحمي حدود مصر الجنوبية ويحقق أمنها القومي."}, {"week": 6, "lesson": "عوامل قيام الحضارة (من الثروات المعدنية إلى نهاية الدرس)", "type": "الواجب المنزلي", "q": "طبقاً لمقولة «ول ديورانت» عن الأمن والاستقرار، ساهم في قيام الحضارة المصرية القديمة .......", "options": ["الموقع الجغرافي والحدود الطبيعية", "المناخ المعتدل والثروات المعدنية", "الموقع الجغرافي والمناخ المعتدل", "الثروات المعدنية والحدود الطبيعية"], "answer": 0, "exp": "الحدود الطبيعية الآمنة والموقع المتميز وفرا لمصر الحماية والأمن والاستقرار."}, {"week": 6, "lesson": "عوامل قيام الحضارة (من الثروات المعدنية إلى نهاية الدرس)", "type": "الواجب المنزلي", "q": "ازداد الرخاء ورغد العيش في مصر الفرعونية لتنوع محاصيلها مما يمثل قيمة هامة لـ .......", "options": ["الموقع الجغرافي", "الحدود الطبيعية", "تنوع المناخ", "الثروات الطبيعية"], "answer": 2, "exp": "اختلاف درجات الحرارة بين فصول السنة (تنوع المناخ) ساعد على تنوع الغلات الزراعية وتحقيق الرخاء."}, {"week": 6, "lesson": "عوامل قيام الحضارة (من الثروات المعدنية إلى نهاية الدرس)", "type": "الواجب المنزلي", "q": "«الحضارة المصرية - حضارة فينيقيا - حضارة اليونان - حضارة الرومان» العامل المشترك الذي جمع هذه الحضارات تمثل في .......", "options": ["الإشراف على مسطح مائي واحد", "كونها من حضارات الشرق القديمة", "كونها جزء من حضارات الغرب القديمة", "سهولة التواصل الداخلي بين الأقاليم"], "answer": 0, "exp": "تطل جميعها على حوض البحر المتوسط."}, {"week": 6, "lesson": "عوامل قيام الحضارة (من الثروات المعدنية إلى نهاية الدرس)", "type": "التقييم الأول", "q": "«تعددت العوامل التي ساعدت على تحويل فكر وجهد المصري القديم إلى أعظم حضارات العالم القديم» تمثلت تلك العوامل في .......", "options": ["الثروات المعدنية", "المناخ المعتدل", "الحدود الطبيعية", "الموقع المتميز"], "answer": 0, "exp": "وفرة الصخور (الجرانيت والرخام والحجر الجيري) والمعادن (الذهب والنحاس) مكنت المصري من نحت التماثيل وبناء الأهرامات وصناعة الحلي."}, {"week": 6, "lesson": "عوامل قيام الحضارة (من الثروات المعدنية إلى نهاية الدرس)", "type": "التقييم الأول", "q": "تحقق الأمن والاستقرار في مصر القديمة بفضل .......", "options": ["القوة العسكرية", "التخطيط الجيد", "الحدود الطبيعية", "العلاقات المميزة"], "answer": 2, "exp": "الحدود الطبيعية الآمنة (البحار والصحراوان والجنادل) كانت بمثابة الدرع الواقي لمصر."}, {"week": 6, "lesson": "عوامل قيام الحضارة (من الثروات المعدنية إلى نهاية الدرس)", "type": "التقييم الأول", "q": "«اختيار المصريين غرب النيل بعيداً عن الرقعة الزراعية والفيضانات لبناء مقابرهم ومعابدهم لضمان حمايتها من الرطوبة» نستدل من ذلك على براعة المصريين في معرفة .......", "options": ["دور النيل في الحضارة المصرية", "أثر الحدود الطبيعية في حماية الحضارة", "دور المناخ في حماية الآثار وبقائها", "أثر الثروات المعدنية في تواجد الآثار"], "answer": 2, "exp": "أدرك المصريون أن جفاف المناخ الصحراوي يحمي الآثار والمقابر من التآكل والرطوبة."}, {"week": 6, "lesson": "عوامل قيام الحضارة (من الثروات المعدنية إلى نهاية الدرس)", "type": "التقييم الثاني", "q": "تُعد بمثابة الدرع الواقي لحدود مصر الجنوبية قديماً .......", "options": ["السدود", "الجنادل", "الروافد", "الصحاري"], "answer": 1, "exp": "الجنادل الصخرية في مجرى النيل جنوب مصر أعاقت تقدم السفن الغازية وحمت الحدود الجنوبية."}, {"week": 6, "lesson": "عوامل قيام الحضارة (من الثروات المعدنية إلى نهاية الدرس)", "type": "التقييم الثاني", "q": "ازداد الرخاء ورغد العيش في مصر القديمة لتنوع محاصيلها مما يُمثل قيمة هامة لـ .......", "options": ["الموقع الجغرافي", "الحدود الطبيعية", "المناخ", "الثروات الطبيعية"], "answer": 2, "exp": "تنوع المناخ أدى إلى تنوع المحاصيل الزراعية."}, {"week": 6, "lesson": "عوامل قيام الحضارة (من الثروات المعدنية إلى نهاية الدرس)", "type": "التقييم الثاني", "q": "«تحتضن أرض مصر أكثر من ثلث آثار العالم وما تزال باقية إلى الآن» أي من الآتي ساعد على صمود تلك الآثار؟", "options": ["الحدود الطبيعية", "الظروف المناخية", "الموقع الفريد", "قدرات الإنسان"], "answer": 1, "exp": "جفاف مناخ مصر (الظروف المناخية) ساعد على بقاء الآثار المصرية صامدة."}, {"week": 6, "lesson": "عوامل قيام الحضارة (من الثروات المعدنية إلى نهاية الدرس)", "type": "التقييم الثالث", "q": "نتوقع في حالة اتسم مناخ مصر بالرطوبة العالية .......", "options": ["اختفاء بعض المظاهر الأثرية", "زيادة وتنوع المحاصيل الزراعية", "أصبحت مصر مناطق جذب للسكان", "نفور الناس من سكنى مصر"], "answer": 0, "exp": "الرطوبة العالية تؤدي إلى تآكل النقوش والآثار والبرديات واختفائها."}, {"week": 6, "lesson": "عوامل قيام الحضارة (من الثروات المعدنية إلى نهاية الدرس)", "type": "التقييم الثالث", "q": "(البحر المتوسط - البحر الأحمر - الصحراء الغربية - الجنادل الصخرية) مثلت تلك الظواهر الطبيعية .......", "options": ["مناطق صراع حضاري", "دروعاً واقية لمصر", "طرق تواصل مع العالم", "مظاهر للتكامل والتكافل"], "answer": 1, "exp": "تُمثل الحدود الطبيعية الآمنة التي شكلت دروعاً واقية حمت مصر من الأعداء."}, {"week": 6, "lesson": "عوامل قيام الحضارة (من الثروات المعدنية إلى نهاية الدرس)", "type": "التقييم الثالث", "q": "ارتبط ظهور براعة المصريين في صناعة مظاهر حضاراتهم عبر الزمن بـ .......", "options": ["المناخ المعتدل", "الحدود الطبيعية", "الموقع الجغرافي", "الموارد المعدنية"], "answer": 3, "exp": "الثروات المعدنية والصخور هي التي مكنت المصريين من إقامة الأهرامات والمعابد ونحت التماثيل وصناعة الحلي."}, {"week": 7, "lesson": "ملامح من تاريخ مصر القديمة (من بداية الدرس إلى نهاية الدولة الوسطى)", "type": "ورقة عمل الحصة", "q": "اتبع ملوك العصر العتيق سياسة أدت إلى الحفاظ على وحدة دولتهم وتماسكها من خلال .......", "options": ["الاهتمام بالنواحي الاقتصادية", "السياسات الدينية والاجتماعية", "زيادة نفوذ رجال الدين", "بناء السفن والأساطيل البحرية"], "answer": 1, "exp": "ربط ملوك العصر العتيق بين الصعيد والدلتا بالمصاهرة وازدواج الألقاب (اجتماعية) والاهتمام بالأعياد الدينية في أرجاء البلاد."}, {"week": 7, "lesson": "ملامح من تاريخ مصر القديمة (من بداية الدرس إلى نهاية الدولة الوسطى)", "type": "ورقة عمل الحصة", "q": "اشتهر عصر الدولة القديمة ببناء الأهرامات مما يدل على .......", "options": ["قوة الدولة العسكرية", "التواصل الحضاري مع العالم", "زيادة نفوذ حكام الأقاليم", "وجود الأمن وكثرة الموارد"], "answer": 3, "exp": "اتسمت الدولة القديمة بحكومة منظمة قوية كثيرة الموارد وتوافر الأمن مما مكنها من تشييد الأهرامات الضخمة."}, {"week": 7, "lesson": "ملامح من تاريخ مصر القديمة (من بداية الدرس إلى نهاية الدولة الوسطى)", "type": "ورقة عمل الحصة", "q": "أُعيد توحيد البلاد سياسياً بعد عصر الملك مينا (عقب الانتقال الأول) على يد أحد ملوك الأسرة .......", "options": ["العاشرة", "الحادية عشرة", "الثانية عشرة", "الثالثة عشرة"], "answer": 1, "exp": "الملك منتوحتب الثاني (أحد ملوك الأسرة الحادية عشرة) أعاد توحيد البلاد وجعل عاصمتها طيبة."}, {"week": 7, "lesson": "ملامح من تاريخ مصر القديمة (من بداية الدرس إلى نهاية الدولة الوسطى)", "type": "الواجب المنزلي", "q": "الدروس المستفادة من أحوال مصر خلال عصر الانتقال الأول تظهر أهمية .......", "options": ["الحكم المركزي القوي", "زيادة الموارد الاقتصادية", "التحالفات مع القوى الخارجية", "الرابطة الدينية الواحدة"], "answer": 0, "exp": "فقدان الملوك السيطرة على البلاد في الانتقال الأول أدى للفوضى والانهيار، مما يبرز أهمية الحكم المركزي القوي."}, {"week": 7, "lesson": "ملامح من تاريخ مصر القديمة (من بداية الدرس إلى نهاية الدولة الوسطى)", "type": "الواجب المنزلي", "q": "قام الملك نعرمر «مينا» ببناء مدينة منف لتحقيق أهداف .......", "options": ["دينية", "سياسية", "اقتصادية", "اجتماعية"], "answer": 1, "exp": "اختار موقعاً متوسطاً بين الدلتا والصعيد لتأمين وحدة البلاد وإحكام السيطرة السياسية والإدارية عليها."}, {"week": 7, "lesson": "ملامح من تاريخ مصر القديمة (من بداية الدرس إلى نهاية الدولة الوسطى)", "type": "الواجب المنزلي", "q": "جاء توجه حكام الدولة الوسطى باتخاذ عاصمة جديدة للبلاد (أثيت تاوي) بهدف .......", "options": ["بسط السيطرة والنفوذ", "حماية مصر من الغزو الخارجي", "تحقيق مشروعات اقتصادية", "انتهاء نفوذ الكهنة بالبلاد"], "answer": 2, "exp": "نقل أمنمحات الأول العاصمة إلى أثيت تاوي (بالقرب من الفيوم والدلتا) ليكون قريباً من مناطق التوسع الزراعي والمشروعات الاقتصادية."}, {"week": 7, "lesson": "ملامح من تاريخ مصر القديمة (من بداية الدرس إلى نهاية الدولة الوسطى)", "type": "التقييم الأول", "q": "من خلال دراستك للدولة القديمة والدولة الوسطى نستنتج أن وجه الشبه بينهما يتمثل في .......", "options": ["التوسع في الخارج", "تعدد العواصم", "الاهتمام بالعمران", "التقدم العسكري"], "answer": 2, "exp": "اشتهرت الدولة القديمة ببناء الأهرامات، والدولة الوسطى بتشييد المباني المختلفة (سد اللاهون، المعابد، القلاع)."}, {"week": 7, "lesson": "ملامح من تاريخ مصر القديمة (من بداية الدرس إلى نهاية الدولة الوسطى)", "type": "التقييم الأول", "q": "أي من الآتي يخرج عن سمات العصر العتيق في مصر القديمة؟", "options": ["توطيد الأمن", "تحقيق الوحدة", "إقامة عاصمة", "ارتفاع نفوذ الكهنة"], "answer": 3, "exp": "ارتفاع نفوذ الكهنة وحكام الأقاليم حدث في أواخر الدولة القديمة وليس في العصر العتيق."}, {"week": 7, "lesson": "ملامح من تاريخ مصر القديمة (من بداية الدرس إلى نهاية الدولة الوسطى)", "type": "التقييم الأول", "q": "الموقع الحالي لمدينة أثيت تاوي يقع في منطقة .......", "options": ["جنوب الصعيد", "شمال الدلتا", "جنوب الدلتا", "بلاد النوبة"], "answer": 2, "exp": "تقع أثيت تاوي في اللشت بالعياط (الجيزة) أي جنوب الدلتا وقرب الفيوم."}, {"week": 7, "lesson": "ملامح من تاريخ مصر القديمة (من بداية الدرس إلى نهاية الدولة الوسطى)", "type": "التقييم الثاني", "q": "المصاهرة وازدواج الألقاب التي ظهرت بمصر خلال فترة العصر العتيق كانت لتحقيق أهداف .......", "options": ["سياسية", "اجتماعية", "دينية", "ثقافية"], "answer": 0, "exp": "الهدف الأساسي منها كان سياسياً وهو تثبيت الوحدة السياسية بين الصعيد والدلتا ومنع الانقسام."}, {"week": 7, "lesson": "ملامح من تاريخ مصر القديمة (من بداية الدرس إلى نهاية الدولة الوسطى)", "type": "التقييم الثاني", "q": "تشابهت سياسة أمنمحات الأول وسنوسرت الثالث في .......", "options": ["القضاء على نفوذ حكام الأقاليم", "إقامة العديد من المشروعات الاقتصادية", "إنشاء عاصمة جديدة للبلاد", "إقامة إمبراطورية مصرية كبرى"], "answer": 0, "exp": "كلاهما عمل على إخضاع حكام الأقاليم لسلطة الملك المركزية."}, {"week": 7, "lesson": "ملامح من تاريخ مصر القديمة (من بداية الدرس إلى نهاية الدولة الوسطى)", "type": "التقييم الثاني", "q": "أي من ملوك مصر القديمة نقل عاصمة البلاد إلى جنوب البلاد (طيبة)؟", "options": ["نعرمر", "أمنمحات الأول", "منتوحتب الثاني", "سنوسرت الثالث"], "answer": 2, "exp": "منتوحتب الثاني وحد البلاد وجعل العاصمة في الجنوب (طيبة) قبل أن ينقلها أمنمحات الأول إلى أثيت تاوي."}, {"week": 7, "lesson": "ملامح من تاريخ مصر القديمة (من بداية الدرس إلى نهاية الدولة الوسطى)", "type": "التقييم الثالث", "q": "يخرج عن وجه الشبه بين خصائص العصر العتيق وخصائص الدولة القديمة .......", "options": ["وجود حكومة مركزية قوية", "تحقيق الأمن والاستقرار الداخلي", "إقامة عدد من المنشآت المعمارية", "استخدام الرابطة الاجتماعية لتحقيق الاستقرار"], "answer": 3, "exp": "المصاهرة وازدواج الألقاب (الرابطة الاجتماعية) كانت سمة مميزة للعصر العتيق."}, {"week": 7, "lesson": "ملامح من تاريخ مصر القديمة (من بداية الدرس إلى نهاية الدولة الوسطى)", "type": "التقييم الثالث", "q": "أي من عواصم مصر القديمة بُنيت لتحقيق أهداف سياسية وعسكرية؟", "options": ["طيبة", "منف", "أثيت تاوي", "أخيتاتون"], "answer": 1, "exp": "منف (من نفر) بُنيت كقلعة محصنة بين الدلتا والصعيد لتأمين وحدة البلاد سياسياً وعسكرياً."}, {"week": 7, "lesson": "ملامح من تاريخ مصر القديمة (من بداية الدرس إلى نهاية الدولة الوسطى)", "type": "التقييم الثالث", "q": "نتوقع من بناء الآثار الضخمة (الأهرامات) التي شيدها ملوك الدولة القديمة اهتمامهم بالنواحي .......", "options": ["الدينية", "السياسية", "الاقتصادية", "العسكرية"], "answer": 0, "exp": "الأهرامات هي مقابر ملكية شُيدت لاعتقاد المصريين في البعث والخلود (نواحي دينية)."}, {"week": 8, "lesson": "ملامح من تاريخ مصر القديمة (من بداية عصر الانتقال الثاني إلى نهاية الدرس)", "type": "ورقة عمل الحصة", "q": "سقطت مصر فريسة في يد الهكسوس عام 1730 ق.م نتيجة .......", "options": ["الصراعات السياسية", "الأزمات الاقتصادية", "الثورة الدينية", "الثورة الاجتماعية"], "answer": 0, "exp": "ضعف الملوك وتنازع الأمراء والحكام على السلطة في عصر الانتقال الثاني أطمع الهكسوس في احتلال مصر."}, {"week": 8, "lesson": "ملامح من تاريخ مصر القديمة (من بداية عصر الانتقال الثاني إلى نهاية الدرس)", "type": "ورقة عمل الحصة", "q": "بقراءة الخط الزمني الذي يوضح فترات الازدهار التي مرت بها الحضارة المصرية القديمة نستخلص أن أفضل فترات الازدهار السياسي والعسكري فترة .......", "options": ["العصر العتيق", "الدولة القديمة", "الدولة الوسطى", "الدولة الحديثة"], "answer": 3, "exp": "عصر الدولة الحديثة هو عصر المجد الحربي وتكوين أول إمبراطورية مصرية."}, {"week": 8, "lesson": "ملامح من تاريخ مصر القديمة (من بداية عصر الانتقال الثاني إلى نهاية الدرس)", "type": "ورقة عمل الحصة", "q": "أكثر الجهات التي توسعت فيها الإمبراطورية المصرية القديمة .......", "options": ["الشمالية الشرقية", "الشمالية الغربية", "الجنوبية الشرقية", "الجنوبية الغربية"], "answer": 0, "exp": "امتدت الإمبراطورية المصرية في بلاد الشام (سوريا وفلسطين) والعراق شمال شرق مصر، بالإضافة إلى النوبة جنوباً."}, {"week": 8, "lesson": "ملامح من تاريخ مصر القديمة (من بداية عصر الانتقال الثاني إلى نهاية الدرس)", "type": "الواجب المنزلي", "q": "تمثلت أبرز جهود الملك أحمس في الجوانب .......", "options": ["العسكرية والدينية", "العسكرية والاقتصادية", "العسكرية والثقافية", "العسكرية والسياسية"], "answer": 3, "exp": "نجح أحمس عسكرياً في طرد الهكسوس، وسياسياً في إعادة توحيد البلاد وإصلاح شؤونها الداخلية وبداية عصر الدولة الحديثة."}, {"week": 8, "lesson": "ملامح من تاريخ مصر القديمة (من بداية عصر الانتقال الثاني إلى نهاية الدرس)", "type": "الواجب المنزلي", "q": "تمثل آخر احتلال أجنبي لمصر في العصر المتأخر في .......", "options": ["الفرس", "الرومان", "اليونانيين", "المغول"], "answer": 2, "exp": "انتهى العصر المتأخر باحتلال الفرس ثم مجيء الإسكندر الأكبر (اليونانيين) عام 332 ق.م وبدأ العصر اليوناني."}, {"week": 8, "lesson": "ملامح من تاريخ مصر القديمة (من بداية عصر الانتقال الثاني إلى نهاية الدرس)", "type": "الواجب المنزلي", "q": "أي من الآتي يُعد أبرز أعمال ملك مصر الذي بدأ بعهده عصر الدولة الحديثة (الملك أحمس)؟", "options": ["قاد المصريين في معركة مجدو", "تحرير تراب مصر من أعدائها", "تكوين إمبراطورية مصرية كبرى", "توقيع أقدم معاهدة سلام في التاريخ"], "answer": 1, "exp": "نجح الملك أحمس في هزيمة الهكسوس وطردهم وتحرير أرض مصر."}, {"week": 8, "lesson": "ملامح من تاريخ مصر القديمة (من بداية عصر الانتقال الثاني إلى نهاية الدرس)", "type": "التقييم الأول", "q": "حققت الملكة حتشبسوت الأمن القومي لمصر باستخدام وسائل .......", "options": ["عسكرية", "سياسية", "اجتماعية", "اقتصادية"], "answer": 3, "exp": "اهتمت حتشبسوت بالتجارة والرحلات التجارية السلمية (مثل رحلات بلاد بونت) لتأمين موارد البلاد وتحقيق الاستقرار الاقتصادي."}, {"week": 8, "lesson": "ملامح من تاريخ مصر القديمة (من بداية عصر الانتقال الثاني إلى نهاية الدرس)", "type": "التقييم الأول", "q": "مثلت حدود مصر الشمالية الشرقية تهديداً لمصر الفرعونية خلال .......", "options": ["عصر الدولة القديمة", "عصر الانتقال الثاني", "عصر الدولة الحديثة", "العصر المتأخر"], "answer": 1, "exp": "غزا الهكسوس مصر من جهة الشمال الشرقي واحتلوها في عصر الانتقال الثاني."}, {"week": 8, "lesson": "ملامح من تاريخ مصر القديمة (من بداية عصر الانتقال الثاني إلى نهاية الدرس)", "type": "التقييم الأول", "q": "نستنتج من وظائف المعابد المصرية تميز الحضارة المصرية القديمة بـ .......", "options": ["التقدم", "التواصل الحضاري", "الاستمرارية", "التدين"], "answer": 3, "exp": "اهتمام المصريين ببناء المعابد وتعدد وظائفها يعكس عمق التدين في الحضارة المصرية القديمة."}, {"week": 8, "lesson": "ملامح من تاريخ مصر القديمة (من بداية عصر الانتقال الثاني إلى نهاية الدرس)", "type": "التقييم الثاني", "q": "خلال عصري الانتقال الأول والثاني في مصر القديمة ازداد نفوذ .......", "options": ["السلطة المركزية", "السلطة اللامركزية", "رجال الدين", "الملك والوزير"], "answer": 1, "exp": "في عصور الضعف والانتقال تضعف السلطة المركزية (الملك) ويزداد نفوذ حكام الأقاليم والأمراء (السلطة اللامركزية)."}, {"week": 8, "lesson": "ملامح من تاريخ مصر القديمة (من بداية عصر الانتقال الثاني إلى نهاية الدرس)", "type": "التقييم الثاني", "q": "يقول أحد حكماء مصر الفرعونية «طوبى للذي يحمي البلاد ويوسع حدودها» تنطبق تلك المقولة على الملك .......", "options": ["حور محب", "تحتمس الثالث", "إخناتون", "منتوحتب الثاني"], "answer": 1, "exp": "تحتمس الثالث قاد معركة مجدو وكون أوسع إمبراطورية مصرية لتأمين حدود مصر."}, {"week": 8, "lesson": "ملامح من تاريخ مصر القديمة (من بداية عصر الانتقال الثاني إلى نهاية الدرس)", "type": "التقييم الثاني", "q": "يدل انتشار الآثار المصرية التي تتميز بالدقة على تميز الحضارة المصرية القديمة بـ .......", "options": ["القدم", "التقدم", "الأصالة", "الاستمرارية"], "answer": 1, "exp": "الدقة الهندسية والفنية في الآثار المصرية تدل على التقدم العلمي والفني الذي وصل إليه المصريون."}, {"week": 8, "lesson": "ملامح من تاريخ مصر القديمة (من بداية عصر الانتقال الثاني إلى نهاية الدرس)", "type": "التقييم الثالث", "q": "أوجه التشابه بين كل من رمسيس الثاني وتحتمس الثالث في .......", "options": ["القضاء على فوضى الثورات الدينية", "الاهتمام بالتجارة مع بلاد بونت", "خوض المعارك الدفاعية وتأمين النفوذ في آسيا", "الاتجاه لبناء مقابر حصينة"], "answer": 2, "exp": "خاض تحتمس الثالث معركة مجدو وخاض رمسيس الثاني معركة قادش لتأمين حدود مصر ونفوذها في بلاد الشام (آسيا)."}, {"week": 8, "lesson": "ملامح من تاريخ مصر القديمة (من بداية عصر الانتقال الثاني إلى نهاية الدرس)", "type": "التقييم الثالث", "q": "قدمت الحضارة المصرية القديمة للبشرية تطوراً في المعابد والعلوم مما يدل على تميزها بـ .......", "options": ["التدين", "التقدم", "القدم", "الاستمرارية"], "answer": 1, "exp": "تركت الحضارة المصرية للبشرية نماذج متقدمة في العلوم والآداب والفنون والعمارة مما يعكس خاصية التقدم."}, {"week": 8, "lesson": "ملامح من تاريخ مصر القديمة (من بداية عصر الانتقال الثاني إلى نهاية الدرس)", "type": "التقييم الثالث", "q": "«عصر الانتقال الأول - عصر الانتقال الثاني - العصر المتأخر» وجه الشبه بين هذه العصور التاريخية في تاريخ مصر القديم يظهر في .......", "options": ["الوحدة السياسية", "الضعف والاضمحلال", "الأزمات الاقتصادية", "القوة العسكرية"], "answer": 1, "exp": "تمثل هذه الفترات الثلاث عصور الضعف والانقسام والاضمحلال في تاريخ مصر الفرعونية."}, {"week": 9, "lesson": "الحياة الاقتصادية (الزراعة - الصناعة)", "type": "ورقة عمل الحصة", "q": "«لعبت الدولة أدواراً عديدة لتحقيق تنمية الزراعة في مصر القديمة» يخرج عن دورها في التنمية الزراعية .......", "options": ["منح الفلاحين أجورهم نقداً", "إقامة إدارات لشؤون الزراعة", "وضع استراتيجية لمواجهة الأزمات", "إقامة مشروعات الري والصرف"], "answer": 0, "exp": "لم تعرف مصر الفرعونية العملات النقدية، بل كان نظام التعامل بالمقايضة والمحاصيل."}, {"week": 9, "lesson": "الحياة الاقتصادية (الزراعة - الصناعة)", "type": "ورقة عمل الحصة", "q": "تعددت مقومات الحياة الاقتصادية في مصر القديمة، يخرج عن تلك المقومات .......", "options": ["نهر النيل", "موقع متميز", "الحدود الطبيعية", "المواد الخام"], "answer": 2, "exp": "الحدود الطبيعية عامل أمني ساعد على الاستقرار وليس مقوماً اقتصادياً مباشراً مثل النيل والموقع والمواد الخام."}, {"week": 9, "lesson": "الحياة الاقتصادية (الزراعة - الصناعة)", "type": "ورقة عمل الحصة", "q": "اتجه المصري القديم للحفاظ على موارده الزراعية لمواجهة الأزمات من خلال .......", "options": ["حفر الترع", "تنوع المحاصيل", "زراعة الخضروات", "إنشاء الصوامع"], "answer": 3, "exp": "بناء الصوامع لتخزين الغلال كان استراتيجية الدولة لمواجهة سنوات الجفاف والأزمات (كما في قصة سيدنا يوسف)."}, {"week": 9, "lesson": "الحياة الاقتصادية (الزراعة - الصناعة)", "type": "الواجب المنزلي", "q": "ارتباط المصري القديم بالأراضي الزراعية ودفاعه عنها جاء لكونها .......", "options": ["أساس رخاء بلاده", "إظهاراً لقدراته وإنجازاته", "سبب اتصاله بالعالم", "مصدر الأمن والحماية"], "answer": 0, "exp": "الزراعة هي أساس رخاء البلاد وثروتها ومصدر الغذاء الرئيسي."}, {"week": 9, "lesson": "الحياة الاقتصادية (الزراعة - الصناعة)", "type": "الواجب المنزلي", "q": "جاء إتقان المصري القديم لمعظم الصناعات الذهبية لأهداف .......", "options": ["اقتصادية علمية", "دينية اقتصادية", "علمية سياسية", "سياسية دينية"], "answer": 1, "exp": "استخدم الذهب في صناعة الحلي والأدوات الثمينة (اقتصادية) وتوابيت الملوك وأقنعتهم الجنائزية لحفظ الجسد في العالم الآخر (دينية)."}, {"week": 9, "lesson": "الحياة الاقتصادية (الزراعة - الصناعة)", "type": "الواجب المنزلي", "q": "يرجع اختيار أمنمحات الثالث لإقامة سد اللاهون إلى أسباب .......", "options": ["دينية", "ثقافية", "اقتصادية", "سياسية"], "answer": 2, "exp": "لتخزين مياه الفيضان واستصلاح 27 ألف فدان في إقليم الفيوم (أهداف اقتصادية وزراعية)."}, {"week": 9, "lesson": "الحياة الاقتصادية (الزراعة - الصناعة)", "type": "التقييم الأول", "q": "ارتبطت مقومات الصناعة في مصر القديمة بـ .......", "options": ["نهر النيل", "استثمار الموارد", "الموقع المتميز", "تنوع المناخ"], "answer": 1, "exp": "نجح المصري القديم في استثمار الموارد المعدنية والصخرية والنباتية المتوفرة في البيئة لصناعة منتجاته."}, {"week": 9, "lesson": "الحياة الاقتصادية (الزراعة - الصناعة)", "type": "التقييم الأول", "q": "تُعد من الصناعات التي اعتمدت على خامات مستوردة من الخارج .......", "options": ["الأثاث", "الزجاج", "الحلي", "ورق البردي"], "answer": 0, "exp": "صناعة الأثاث والسفن اعتمدت على الأخشاب الجيدة المستوردة من الخارج (مثل خشب الأرز من فينيقيا والأبنوس من النوبة)."}, {"week": 9, "lesson": "الحياة الاقتصادية (الزراعة - الصناعة)", "type": "التقييم الأول", "q": "أي من العواصم القديمة التالية تم اختيار موقعها الجغرافي لتحقيق الأمن الغذائي لمصر؟", "options": ["منف", "طيبة", "أون", "أثيت تاوي"], "answer": 3, "exp": "نقل أمنمحات الأول العاصمة إلى أثيت تاوي لتكون قريبة من الدلتا ومشاريع التوسع الزراعي."}, {"week": 9, "lesson": "الحياة الاقتصادية (الزراعة - الصناعة)", "type": "التقييم الثاني", "q": "استفاد المصري القديم من فيضان نهر النيل في توافر المادة الخام في الصناعات .......", "options": ["الحجرية", "الفخارية", "الخشبية", "الزجاجية"], "answer": 1, "exp": "طمي النيل الناتج عن الفيضان هو المادة الخام الأساسية لصناعة الفخار."}, {"week": 9, "lesson": "الحياة الاقتصادية (الزراعة - الصناعة)", "type": "التقييم الثاني", "q": "أي ملوك مصر القديمة سعى لإقامة نهضة زراعية كبرى في الفيوم؟", "options": ["منتوحتب الثاني", "حور محب", "أمنمحات الثالث", "سنوسرت الثالث"], "answer": 2, "exp": "أمنمحات الثالث هو صاحب مشروع سد اللاهون واستصلاح أراضي الفيوم."}, {"week": 9, "lesson": "الحياة الاقتصادية (الزراعة - الصناعة)", "type": "التقييم الثاني", "q": "عبرت أنواع الصيد في مصر القديمة عن النظام .......", "options": ["الطبقي", "الثقافي", "الرئيسي", "الحرفي"], "answer": 0, "exp": "صيد البر (الأسود والغزلان) كان رياضة للملوك وعليّة القوم، بينما صيد الأسماك والطيور كان وسيلة لكسب العيش لعامة الشعب."}, {"week": 9, "lesson": "الحياة الاقتصادية (الزراعة - الصناعة)", "type": "التقييم الثالث", "q": "أي من الفئات الاجتماعية الآتية كانت من المحتمل أن تحصل على ملكية زراعية خاصة (هبة من الملك)؟", "options": ["الفلاحون", "الصناع", "قادة الجيش", "التجار"], "answer": 2, "exp": "كان الفرعون يمنح أراضي زراعية للجنود المخلصين وكبار الموظفين مكافأة لهم، كما وجدت أراضي الأوقاف للمعابد."}, {"week": 9, "lesson": "الحياة الاقتصادية (الزراعة - الصناعة)", "type": "التقييم الثالث", "q": "أي من عواصم مصر القديمة التالية ارتبط تحديد موقعها بناءً على القرب من الأراضي الزراعية الخصبة؟", "options": ["منف", "طيبة", "أواريس", "أثيت تاوي"], "answer": 3, "exp": "أثيت تاوي اختارها أمنمحات الأول لقربها من الدلتا والفيوم والأراضي الزراعية."}, {"week": 9, "lesson": "الحياة الاقتصادية (الزراعة - الصناعة)", "type": "التقييم الثالث", "q": "تُعد أقدم وأعرق الصناعات في مصر الفرعونية .......", "options": ["صناعة السفن", "الصناعات الحجرية", "الصناعات المعدنية", "صناعة الورق"], "answer": 1, "exp": "الصناعات الحجرية هي أقدم أنواع الصناعات التي عرفها المصري القديم منذ العصر الحجري."}, {"week": 10, "lesson": "الحياة الاقتصادية (من التجارة حتى نهاية الدرس)", "type": "ورقة عمل الحصة", "q": "وصل النشاط التجاري المصري إلى جزيرة كريت وجزيرة قبرص اعتباراً من حكم .......", "options": ["الدولة القديمة", "الدولة الحديثة", "الدولة الوسطى", "العصر المتأخر"], "answer": 2, "exp": "في عصر الدولة الوسطى نشطت التجارة الخارجية مع جزر البحر المتوسط (كريت وقبرص)."}, {"week": 10, "lesson": "الحياة الاقتصادية (من التجارة حتى نهاية الدرس)", "type": "ورقة عمل الحصة", "q": "استوردت مصر الزيوت من جيرانها في .......", "options": ["الشرق والغرب", "الشرق والجنوب", "الغرب والجنوب", "الشمال والجنوب"], "answer": 0, "exp": "استوردت مصر الزيوت من بلاد الشام وفينيقيا (الشرق/الشمال الشرقي) ومن ليبيا (الغرب)."}, {"week": 10, "lesson": "الحياة الاقتصادية (من التجارة حتى نهاية الدرس)", "type": "ورقة عمل الحصة", "q": "أي من الأنظمة الآتية استُخدم في النظام التجاري الداخلي في مصر خلال العصر الفرعوني؟", "options": ["الانتفاع", "المغالبة", "المضاربة", "المقايضة"], "answer": 3, "exp": "قامت التجارة الداخلية بين القرى والمدن المصرية على أساس المقايضة (مبادلة سلعة بسلعة أخرى)."}, {"week": 10, "lesson": "الحياة الاقتصادية (من التجارة حتى نهاية الدرس)", "type": "الواجب المنزلي", "q": "نجح المصريون القدماء في الدوران حول أفريقيا في رحلة استمرت ثلاث سنوات بمساعدة بحارة .......", "options": ["البرتغال", "فرنسا", "بلاد النوبة", "الإقليم السوري"], "answer": 3, "exp": "استعان الملك نخاو الثاني بالبحارة الفينيقيين (من سواحل الشام/الإقليم السوري) للدوران حول أفريقيا."}, {"week": 10, "lesson": "الحياة الاقتصادية (من التجارة حتى نهاية الدرس)", "type": "الواجب المنزلي", "q": "تطورت وسائل النقل وتعددت في مصر القديمة وأصبحت أكثر سرعة بدءاً من .......", "options": ["عصر الدولة القديمة", "عصر الدولة الوسطى", "عصر الدولة الحديثة", "العصر المتأخر"], "answer": 2, "exp": "في عصر الدولة الحديثة ظهرت المركبات التي تجرها الخيول (النقل البري السريع) إلى جانب السفن النهرية والبحرية."}, {"week": 10, "lesson": "الحياة الاقتصادية (من التجارة حتى نهاية الدرس)", "type": "الواجب المنزلي", "q": "استرشد المصري القديم في معاملاته التجارية بـ .......", "options": ["الوصايا الأخلاقية", "استخدام العملات", "مخالفة القوانين", "وفرة الخامات"], "answer": 0, "exp": "اعتمد المصري القديم في معاملاته التجارية على الأمانة والثقة والوصايا الأخلاقية للحكماء، إلى جانب القوانين."}, {"week": 10, "lesson": "الحياة الاقتصادية (من التجارة حتى نهاية الدرس)", "type": "التقييم الأول", "q": "استورد المصريون القدماء من البلاد الشمالية الشرقية لمصر (فينيقيا) .......", "options": ["الصناعات الجلدية", "خشب الأرز", "نبات البردي", "الرمال البيضاء"], "answer": 1, "exp": "أرسل الملك سنفرو أسطولاً بحرياً إلى فينيقيا لجلب خشب الأرز."}, {"week": 10, "lesson": "الحياة الاقتصادية (من التجارة حتى نهاية الدرس)", "type": "التقييم الأول", "q": "«حرخوف - سنوسرت الثالث - حتشبسوت - نخاو الثاني» شخصيات مصرية من التاريخ القديم القاسم المشترك بينهم الاهتمام بالتجارة مع .......", "options": ["أفريقيا", "أوروبا", "آسيا", "جزر البحر المتوسط"], "answer": 0, "exp": "حرخوف وسنوسرت الثالث (النوبة وشمال السودان)، حتشبسوت (بلاد بونت/الصومال)، نخاو الثاني (الدوران حول أفريقيا)."}, {"week": 10, "lesson": "الحياة الاقتصادية (من التجارة حتى نهاية الدرس)", "type": "التقييم الأول", "q": "تمكن حاكم مصر القديمة (سنوسرت الثالث) من إزالة بعض التحديات الطبيعية التي تواجه تجارة مصر مع النوبة وشمال السودان، كان ذلك خلال .......", "options": ["العصر العتيق", "الدولة القديمة", "الدولة الوسطى", "الدولة الحديثة"], "answer": 2, "exp": "قام الملك سنوسرت الثالث (الدولة الوسطى) بشق قناة في صخور الجندل الأول عند أسوان لتسهيل مرور السفن التجارية."}, {"week": 10, "lesson": "الحياة الاقتصادية (من التجارة حتى نهاية الدرس)", "type": "التقييم الثاني", "q": "استورد المصري القديم بعض مواد التحنيط (البخور والعطور) من .......", "options": ["فينيقيا", "شمال السودان", "بلاد النوبة", "ليبيا"], "answer": 1, "exp": "جلب المصريون من شمال السودان قديماً البخور والعطور ومواد التحنيط والعاج والأبنوس."}, {"week": 10, "lesson": "الحياة الاقتصادية (من التجارة حتى نهاية الدرس)", "type": "التقييم الثاني", "q": "تطورت وسائل النقل وتعددت في مصر القديمة وأصبحت أكثر سرعة بدءاً من .......", "options": ["عصر الدولة القديمة", "عصر الدولة الوسطى", "عصر الدولة الحديثة", "العصر المتأخر"], "answer": 2, "exp": "مع دخول الخيول والعربات في عصر الدولة الحديثة أصبحت وسائل النقل البري أكثر سرعة."}, {"week": 10, "lesson": "الحياة الاقتصادية (من التجارة حتى نهاية الدرس)", "type": "التقييم الثاني", "q": "ترجع أسباب اختيار مدينة أسوان كأحد مراكز التبادل التجاري في مصر القديمة إلى عوامل .......", "options": ["جغرافية", "اقتصادية", "عسكرية", "سياسية"], "answer": 0, "exp": "موقع أسوان الجغرافي على الحدود الجنوبية لمصر جعلها بوابة التبادل التجاري مع النوبة وشمال السودان."}, {"week": 10, "lesson": "الحياة الاقتصادية (من التجارة حتى نهاية الدرس)", "type": "التقييم الثالث", "q": "أهم المنتجات التي استوردها المصري القديم من الخارج .......", "options": ["الأخشاب", "الجلود", "القمح", "الزجاج"], "answer": 0, "exp": "افتقرت مصر للغابات والأخشاب الجيدة فاستوردت خشب الأرز من فينيقيا والأبنوس من النوبة."}, {"week": 10, "lesson": "الحياة الاقتصادية (من التجارة حتى نهاية الدرس)", "type": "التقييم الثالث", "q": "زاد النشاط التجاري المصري بصورة كبيرة جداً خلال العصر المتأخر مع بلاد .......", "options": ["جزر البحر المتوسط", "الإقليم السوري", "الإقليم الهندي", "قارة أفريقيا"], "answer": 3, "exp": "في العصر المتأخر نشطت التجارة مع أفريقيا خاصة بعد رحلة الملك نخاو الثاني للدوران حول القارة."}, {"week": 10, "lesson": "الحياة الاقتصادية (من التجارة حتى نهاية الدرس)", "type": "التقييم الثالث", "q": "يُعد من أعظم الرحالة في عصر الدولة القديمة .......", "options": ["سنوسرت الثالث", "حرخوف", "بيبي الثاني", "أوسركاف"], "answer": 1, "exp": "حرخوف أشهر رحالة مصري في عصر الدولة القديمة وقام بعدة رحلات استكشافية وتجارية إلى الجنوب."}, {"week": 11, "lesson": "الحياة السياسية والإدارية (الوحدة السياسية - عناصر الحكم)", "type": "ورقة عمل الحصة", "q": "وجه الشبه بين مهام الملك ومهام الوزير في مصر القديمة .......", "options": ["عقد المعاهدات", "إعلان الحرب", "سن القوانين", "يرأس الإدارة المركزية"], "answer": 2, "exp": "كان الملك يصدر المراسيم والقوانين، وفوض الوزير في سن بعض القوانين بتفويض منه."}, {"week": 11, "lesson": "الحياة السياسية والإدارية (الوحدة السياسية - عناصر الحكم)", "type": "ورقة عمل الحصة", "q": "تمت الوحدة الأولى لمصر عام 4242 ق.م على يد أحد حكام .......", "options": ["الجنوب", "الشمال", "الحدود", "سيناء"], "answer": 1, "exp": "نجحت مملكة الشمال (الدلتا) في توحيد مصر لأول مرة عام 4242 ق.م واتخذت من مدينة أون عاصمة لها."}, {"week": 11, "lesson": "الحياة السياسية والإدارية (الوحدة السياسية - عناصر الحكم)", "type": "ورقة عمل الحصة", "q": "الإشراف الكامل على كل مرافق الدولة في مصر الفرعونية كان من اختصاص .......", "options": ["مجلس العشرة الكبار", "كاتمو أسرار الملك", "دواوين الحكومة", "إدارة الزراعة"], "answer": 0, "exp": "مجلس العشرة الكبار يختاره الملك ويرأسه الوزير ويختص بالإشراف الكامل على كل مرافق الدولة."}, {"week": 11, "lesson": "الحياة السياسية والإدارية (الوحدة السياسية - عناصر الحكم)", "type": "الواجب المنزلي", "q": "تغير الحال بالنسبة لمعايير اختيار الوزير في مصر القديمة من أهل الثقة لأهل الكفاءة نتيجة .......", "options": ["أهمية دور الوزير في الدولة", "تحقيق مبدأ تكافؤ الفرص", "عدم انفراد الوزير بالسلطة", "الصراع داخل البيت الحاكم"], "answer": 0, "exp": "في البداية كان يختار من أبناء الملك (أهل الثقة)، ثم لأهمية المنصب وصعوبة مسؤولياته أصبح يُختار من أصحاب الكفاءة والعلم ورجاحة العقل."}, {"week": 11, "lesson": "الحياة السياسية والإدارية (الوحدة السياسية - عناصر الحكم)", "type": "الواجب المنزلي", "q": "أي من الآتي جعل للملك سلطة تشريعية إلى جوار سلطاته الأخرى؟", "options": ["عقد المعاهدات", "إعلان الحرب", "تعيين كبار الموظفين", "إصدار القوانين"], "answer": 3, "exp": "إصدار المراسيم والقوانين هو جوهر السلطة التشريعية."}, {"week": 11, "lesson": "الحياة السياسية والإدارية (الوحدة السياسية - عناصر الحكم)", "type": "الواجب المنزلي", "q": "يُعد كبير القضاة ويترأس المحكمة العليا للبلاد في مصر القديمة .......", "options": ["الفرعون نفسه", "رئيس ديوان السجلات", "كبير القادة بالجيش", "رئيس الإدارة المركزية"], "answer": 3, "exp": "الوزير هو رئيس الإدارة المركزية وفي نفس الوقت كبير القضاة ويرأس المحكمة العليا."}, {"week": 11, "lesson": "الحياة السياسية والإدارية (الوحدة السياسية - عناصر الحكم)", "type": "التقييم الأول", "q": "تعددت عوامل قيام الوحدة التاريخية في مصر القديمة، يخرج عن هذه العوامل .......", "options": ["نهر النيل", "التنوع المناخي", "انبساط الوادي", "خصوبة التربة"], "answer": 1, "exp": "عوامل الوحدة هي نهر النيل، انبساط أرض الوادي وامتداده، وخيرات مصر وخصوبة أرضها."}, {"week": 11, "lesson": "الحياة السياسية والإدارية (الوحدة السياسية - عناصر الحكم)", "type": "التقييم الأول", "q": "أي من الآتي مثل السلطة الثانية في مصر القديمة (بعد الفرعون)؟", "options": ["رئيس الإدارة المركزية بالبلاد", "المسؤول عن حفظ النظام والأمن", "المسؤول عن الدفاع عن البلاد وحمايتها", "هيئة الفصل في القضايا وفق القانون"], "answer": 0, "exp": "الوزير (رئيس الإدارة المركزية) هو الرجل الثاني في الدولة ويساعد الملك في إدارة شؤون البلاد."}, {"week": 11, "lesson": "الحياة السياسية والإدارية (الوحدة السياسية - عناصر الحكم)", "type": "التقييم الأول", "q": "تعددت سلطات الوزير في مصر الفرعونية ويُستثنى منها السلطة .......", "options": ["التشريعية", "القضائية", "الدينية", "التنفيذية"], "answer": 2, "exp": "امتلك الوزير سلطات تنفيذية وقضائية وتشريعية (بتفويض من الملك)، بينما ظلت السلطة الدينية العليا للملك والكهنة."}, {"week": 11, "lesson": "الحياة السياسية والإدارية (الوحدة السياسية - عناصر الحكم)", "type": "التقييم الثاني", "q": "تمكن من القضاء على نفوذ حكام الأقاليم وألغى وراثة مناصبهم أحد ملوك .......", "options": ["العصر العتيق", "الدولة القديمة", "الدولة الوسطى", "الدولة الحديثة"], "answer": 2, "exp": "الملك سنوسرت الثالث أحد ملوك عصر الدولة الوسطى."}, {"week": 11, "lesson": "الحياة السياسية والإدارية (الوحدة السياسية - عناصر الحكم)", "type": "التقييم الثاني", "q": "تم اختيار مقر وزير الوجه البحري ومصر الوسطى (منف) ووزير الوجه القبلي (طيبة) في مصر القديمة وفقاً لاعتبارات .......", "options": ["جغرافية", "دينية", "سياسية", "اقتصادية"], "answer": 0, "exp": "لتسهيل إدارة البلاد مترامية الأطراف شمالاً وجنوباً وفقاً للتوزيع الجغرافي."}, {"week": 11, "lesson": "الحياة السياسية والإدارية (الوحدة السياسية - عناصر الحكم)", "type": "التقييم الثاني", "q": "تولي الوزير لرئاسة المحكمة العليا يدل على مشاركته في السلطة .......", "options": ["التشريعية", "الدينية", "التنفيذية", "القضائية"], "answer": 3, "exp": "رئاسة المحكمة العليا وكونه كبير القضاة يمثل السلطة القضائية."}, {"week": 11, "lesson": "الحياة السياسية والإدارية (الوحدة السياسية - عناصر الحكم)", "type": "التقييم الثالث", "q": "أدرك المصريون القدماء منذ فجر التاريخ أن أمنهم القومي يكمن في وجود .......", "options": ["القدرة العسكرية", "الوحدة السياسية", "الموارد الاقتصادية", "التشريعات والقوانين"], "answer": 1, "exp": "سعى المصريون مبكراً لتحقيق الوحدة السياسية لأنها أساس القوة والأمن القومي."}, {"week": 11, "lesson": "الحياة السياسية والإدارية (الوحدة السياسية - عناصر الحكم)", "type": "التقييم الثالث", "q": "علاقات مصر القديمة بالعالم (إعلان الحرب وعقد المعاهدات) كانت جزءاً من عمل .......", "options": ["الملك", "الوزير", "الإدارة المركزية", "قادة الجيش"], "answer": 0, "exp": "إدارة السياسة الخارجية وإعلان الحرب وعقد المعاهدات من اختصاصات الملك (الفرعون)."}, {"week": 11, "lesson": "الحياة السياسية والإدارية (الوحدة السياسية - عناصر الحكم)", "type": "التقييم الثالث", "q": "نستدل من تعدد دواوين الحكومة في مصر القديمة على .......", "options": ["اتصال مصر بالعالم", "إلغاء نفوذ الملك", "وجود حكومة منظمة", "ضعف الحكومة المركزية"], "answer": 2, "exp": "تعدد الإدارات والدواوين (الخزانة، السجلات، الزراعة، الأشغال...) يعكس دقة التنظيم الإداري ووجود حكومة منظمة."}, {"week": 12, "lesson": "الحياة السياسية والإدارية (العلاقة بين الحكام والشعب إلى نهاية الدرس)", "type": "ورقة عمل الحصة", "q": "تنوعت مطالب الثورة الاجتماعية أواخر الأسرة السادسة وكانت أهم أهدافها .......", "options": ["الوحدة السياسية", "النهضة الاقتصادية", "العدالة الاجتماعية", "القدرة العسكرية"], "answer": 2, "exp": "قامت الثورة ضد الظلم والفساد واهتزاز هيبة الملك للمطالبة بالعدالة الاجتماعية."}, {"week": 12, "lesson": "الحياة السياسية والإدارية (العلاقة بين الحكام والشعب إلى نهاية الدرس)", "type": "ورقة عمل الحصة", "q": "ظهرت بواكير أول جيش نظامي في مصر القديمة في عصر .......", "options": ["العصر العتيق", "الدولة القديمة", "الدولة الوسطى", "الدولة الحديثة"], "answer": 1, "exp": "ظهرت بواكير الجيش النظامي في الأسرة السادسة بالدولة القديمة (عهد الملك بيبي الأول بقيادة القائد وني)، ثم تأسس الجيش النظامي الكامل في الدولة الحديثة."}, {"week": 12, "lesson": "الحياة السياسية والإدارية (العلاقة بين الحكام والشعب إلى نهاية الدرس)", "type": "ورقة عمل الحصة", "q": "حقق ملوك مصر القديمة تأمين مصر من غارات البدو المتلاحقة عن طريق .......", "options": ["التوسع في إقامة الأسطول", "الاهتمام بمنطقة شمال السودان", "عقد اتفاقيات وتحالفات عسكرية", "إقامة العواصم والثغور"], "answer": 3, "exp": "أقام ملوك مصر الحصون والقلاع والثغور على الحدود لتأمين البلاد من غارات البدو."}, {"week": 12, "lesson": "الحياة السياسية والإدارية (العلاقة بين الحكام والشعب إلى نهاية الدرس)", "type": "الواجب المنزلي", "q": "مركز الثورة الاجتماعية في مصر أواخر الأسرة السادسة كانت بدايتها من .......", "options": ["القلعة البيضاء", "عاصمة الدولة الوسطى", "مركز حكم الهكسوس", "عاصمة العصر المتأخر"], "answer": 0, "exp": "خرجت الثورة من مدينة منف (التي سماها مينا القلعة البيضاء أو الجدار الأبيض) وعمت أرجاء البلاد."}, {"week": 12, "lesson": "الحياة السياسية والإدارية (العلاقة بين الحكام والشعب إلى نهاية الدرس)", "type": "الواجب المنزلي", "q": "«قوة الجيش المصري ليست في عسكريته فقط ولكن في سلوكه أيضاً» طبق الجيش المصري تلك المقولة في التعامل مع .......", "options": ["الغزاة", "العسكريين", "المعتدين", "المدنيين"], "answer": 3, "exp": "اتسم الجيش المصري بأخلاقيات الحرب فكان يقاتل بضراوة ضد المعتدين ويتحلى بأعلى درجات الإنسانية مع المدنيين والمنشآت المدنية."}, {"week": 12, "lesson": "الحياة السياسية والإدارية (العلاقة بين الحكام والشعب إلى نهاية الدرس)", "type": "الواجب المنزلي", "q": "تنوع أجهزة الشرطة في مصر الفرعونية (شرطة محلية، خاصة، نهرية، المعابد، حرس ملكي) يدل على .......", "options": ["تعرض البلاد للأخطار الخارجية", "دورها في مساندة الجيش", "تعدد المهام المكلفة بها", "تعدد ثورات المصريين"], "answer": 2, "exp": "تنوعت أجهزة الشرطة لتغطية كافة المهام والأماكن لحفظ الأمن الداخلي."}, {"week": 12, "lesson": "الحياة السياسية والإدارية (العلاقة بين الحكام والشعب إلى نهاية الدرس)", "type": "التقييم الأول", "q": "«نظر قدماء المصريين إلى الملك بعد الثورة الاجتماعية باعتباره حاكماً يجب أن يرعى مصالحهم ويعبر عن طموحاتهم وآمالهم» نستطيع القول أن هذا الاعتقاد أسس لـ .......", "options": ["قدسية الملك", "مهام الحاكم", "الحكم المطلق", "تداول السلطة"], "answer": 1, "exp": "تحولت فكرة الملكية من ملكية مطلقة إلى ملكية مقيدة يلتزم فيها الحاكم بواجباته ومهامه تجاه الشعب وسيادة القانون."}, {"week": 12, "lesson": "الحياة السياسية والإدارية (العلاقة بين الحكام والشعب إلى نهاية الدرس)", "type": "التقييم الأول", "q": "تشابه التقسيم الإداري لشمال السودان قديماً مع التقسيم المصري في عهد .......", "options": ["سنوسرت الثالث", "سنوسرت الأول", "أمنمحات الأول", "أمنمحات الثاني"], "answer": 1, "exp": "قام الملك سنوسرت الأول بتقسيم شمال السودان قديماً إلى أقاليم إدارية شبيهة بالتقسيم المصري."}, {"week": 12, "lesson": "الحياة السياسية والإدارية (العلاقة بين الحكام والشعب إلى نهاية الدرس)", "type": "التقييم الأول", "q": "شكلت التحالفات العسكرية خطراً على الأمن القومي المصري خلال عصر .......", "options": ["الدولة القديمة", "الانتقال الأول", "الدولة الوسطى", "الدولة الحديثة"], "answer": 3, "exp": "تحالف أمراء آسيا بقيادة أمير قادش ضد مصر في عهد تحتمس الثالث (الدولة الحديثة) فواجههم في معركة مجدو."}, {"week": 12, "lesson": "الحياة السياسية والإدارية (العلاقة بين الحكام والشعب إلى نهاية الدرس)", "type": "التقييم الثاني", "q": "وجه الشبه بين الملك تحتمس الثالث والملك رمسيس الثاني ظهر من خلال .......", "options": ["توطيد النفوذ المصري في آسيا", "زيادة الصلات التجارية مع بلاد بونت", "توسع الإمبراطورية المصرية غرباً", "القيام بثورة دينية وتوحيد الآلهة"], "answer": 0, "exp": "تحتمس الثالث انتصر في مجدو، ورمسيس الثاني انتصر في قادش وعقد أول معاهدة سلام لتوطيد النفوذ المصري في آسيا."}, {"week": 12, "lesson": "الحياة السياسية والإدارية (العلاقة بين الحكام والشعب إلى نهاية الدرس)", "type": "التقييم الثاني", "q": "تعرضت مصر القديمة لتهديدات بحرية (من شعوب البحر المتوسط) في عصر .......", "options": ["بداية الأسرات", "الدولة القديمة", "الانتقال الثاني", "الدولة الحديثة"], "answer": 3, "exp": "واجه الملك رمسيس الثالث (الدولة الحديثة) خطر شعوب البحر المتوسط وانتصر عليهم في أول معركة بحرية."}, {"week": 12, "lesson": "الحياة السياسية والإدارية (العلاقة بين الحكام والشعب إلى نهاية الدرس)", "type": "التقييم الثاني", "q": "إطلاق اسم «تا - ستيو» (أرض أهل الأقواس) على سكان النوبة لتميزهم في المجالات .......", "options": ["الاجتماعية", "الاقتصادية", "العسكرية", "السياسية"], "answer": 2, "exp": "لبراعتهم الفائقة في رمي السهام واستخدام الأقواس واستعان بهم المصريون في الجيش."}, {"week": 12, "lesson": "الحياة السياسية والإدارية (العلاقة بين الحكام والشعب إلى نهاية الدرس)", "type": "التقييم الثالث", "q": "تميز عصر الدولة الحديثة عن غيره من عصور مصر القديمة بـ .......", "options": ["البناء والتشييد", "الرخاء الاقتصادي", "القدرات القتالية", "الثورات الشعبية"], "answer": 2, "exp": "يُعرف عصر الدولة الحديثة بعصر المجد الحربي لقوة الجيش المصري وتكوين الإمبراطورية."}, {"week": 12, "lesson": "الحياة السياسية والإدارية (العلاقة بين الحكام والشعب إلى نهاية الدرس)", "type": "التقييم الثالث", "q": "ظهرت الأساطيل البحرية في مصر الفرعونية لأول مرة في عصر .......", "options": ["الوحدة التاريخية", "بناة الأهرام", "الرخاء الاقتصادي", "المجد الحربي"], "answer": 1, "exp": "أرسل الملك سنفرو (مؤسس الأسرة الرابعة في عصر بناة الأهرام/الدولة القديمة) أسطولاً من 40 سفينة إلى فينيقيا لجلب خشب الأرز."}, {"week": 12, "lesson": "الحياة السياسية والإدارية (العلاقة بين الحكام والشعب إلى نهاية الدرس)", "type": "التقييم الثالث", "q": "«رغم اعتناق المصريين القدماء لفكرة الملكية المقدسة إلا أنهم لم يلتزموا بها عندما أحسوا بسوء إدارة البلاد» أي الأحداث السياسية تدل على ذلك؟", "options": ["الثورة الاجتماعية", "التمرد السياسي", "رفضهم الانصهار بالجيش", "الاقتتال الداخلي"], "answer": 0, "exp": "الثورة الاجتماعية في أواخر الأسرة السادسة أثبتت أن الشعب لم يصمت على الظلم وسوء الإدارة."}, {"week": 13, "lesson": "الحياة الاجتماعية", "type": "ورقة عمل الحصة", "q": "تم رفع الظلم الذي كان واقعاً على الفلاح المصري القديم بداية من عصر ملوك .......", "options": ["الدولة القديمة", "الدولة الوسطى", "الدولة الحديثة", "العصر العتيق"], "answer": 1, "exp": "بعد الثورة الاجتماعية، تغيرت نظرة الملوك في عصر الدولة الوسطى وأكدوا على العدالة الاجتماعية ورفع الظلم عن الفلاحين."}, {"week": 13, "lesson": "الحياة الاجتماعية", "type": "ورقة عمل الحصة", "q": "«ارتفعت مكانة المرأة في مصر القديمة» فنجد تشابهاً في الأدوار السياسية والعسكرية للشخصيات النسائية الآتية ولكن هناك واحدة منهن لعبت دوراً مختلفاً وهي .......", "options": ["حتشبسوت", "إياح حتب", "تيتي شيري", "مريت آتون"], "answer": 3, "exp": "حتشبسوت تولت الحكم، وإياح حتب وتيتي شيري لعبتا دوراً بطولياً في تحرير البلاد من الهكسوس، بينما مريت آتون (ابنة إخناتون) لعبت دوراً ثقافياً/فكرياً في الكتابة."}, {"week": 13, "lesson": "الحياة الاجتماعية", "type": "ورقة عمل الحصة", "q": "قال حكيم مصري قديم: «من يعمل بالنهار كله لا ينعم بلحظة ممتعة، ومن يقضي يومه كله في اللهو واللعب فإنه لا يجد قوت يومه» تدعو الحكمة السابقة إلى .......", "options": ["العدل", "التواضع", "التوازن", "المساواة"], "answer": 2, "exp": "دعا الحكيم إلى التوازن بين العمل الجاد والترفيه والراحة."}, {"week": 13, "lesson": "الحياة الاجتماعية", "type": "الواجب المنزلي", "q": "ترتبط القوانين التي أصدرها الملك (حور محب) بـ .......", "options": ["انتشار الفساد والرشوة", "تحقيق نهضة اقتصادية", "إعادة ترتيب طبقات المجتمع", "تشجيع وزيادة البحث العلمي"], "answer": 0, "exp": "أصدر حور محب قوانين لمعاقبة الموظفين الفاسدين ومنع الرشوة والظلم الواقع على الفلاحين وتحقيق العدالة."}, {"week": 13, "lesson": "الحياة الاجتماعية", "type": "الواجب المنزلي", "q": "ارتبطت صناعة الملابس الحريرية في مصر القديمة بعلاقاتها التجارية مع .......", "options": ["بلاد العراق", "بلاد بونت", "بلاد النوبة", "سواحل الشام"], "answer": 3, "exp": "استورد المصريون القدماء الحرير من فينيقيا (سواحل الشام) لصناعة ملابس الأغنياء والفرعون."}, {"week": 13, "lesson": "الحياة الاجتماعية", "type": "الواجب المنزلي", "q": "غناء المصري القديم أثناء العمل (في الحقل والرعي) يدل على .......", "options": ["سيطرة الترف واللهو على حياته", "إجادته للغناء والعزف", "الجمع بين الترفيه والعمل", "عدم تقديره لقيمة العمل"], "answer": 2, "exp": "كان الغناء الفردي أو الجماعي أثناء العمل في الحقول للترويح عن النفس وتخفيف مشقة العمل (الجمع بين العمل والترفيه)."}, {"week": 13, "lesson": "الحياة الاجتماعية", "type": "التقييم الأول", "q": "اختلفت ملابس المصريين القدماء خلال العصر الفرعوني لأسباب .......", "options": ["دينية وسياسية", "اجتماعية واقتصادية", "اقتصادية وثقافية", "سياسية واقتصادية"], "answer": 1, "exp": "اختلفت الملابس باختلاف طبقات المجتمع (اجتماعية) والقدرة المادية ونوع القماش بين الكتان الخشن لعامة الشعب والحرير للأغنياء (اقتصادية)."}, {"week": 13, "lesson": "الحياة الاجتماعية", "type": "التقييم الأول", "q": "ممارسة طبقة عامة الشعب المصري لمهنة الصيد قديماً تدل على .......", "options": ["مدى الترابط الأسري", "محاولة التقرب من الملك", "اختراع لأدوات قتالية", "وسيلة لكسب العيش وتوفير الغذاء"], "answer": 3, "exp": "مارس عامة الشعب صيد الأسماك والطيور كمصدر للرزق والغذاء، بينما مارسه الملوك كرياضة."}, {"week": 13, "lesson": "الحياة الاجتماعية", "type": "التقييم الأول", "q": "أي من الأعياد الآتية ارتبط بالحياة السياسية عند المصريين القدماء؟", "options": ["عيد آمون", "عيد الفيضان", "مواكب النصر", "تتويج الفرعون"], "answer": 3, "exp": "عيد جلوس الفرعون على العرش (تتويج الفرعون) من الأعياد السياسية الخاصة بالحكم، بينما مواكب النصر أعياد عسكرية."}, {"week": 13, "lesson": "الحياة الاجتماعية", "type": "التقييم الثاني", "q": "أكثر العوامل التي كان لها تأثير في بناء مساكن المصريين القدماء كانت .......", "options": ["سياسية", "دينية", "اقتصادية", "ثقافية"], "answer": 2, "exp": "اختلفت المساكن من حيث المساحة وعدد الحجرات والزخارف باختلاف الطبقة الاجتماعية والمستوى الاقتصادي للسكان."}, {"week": 13, "lesson": "الحياة الاجتماعية", "type": "التقييم الثاني", "q": "أي من المناسبات الآتية تدل على هيبة وقوة الدولة في مصر القديمة؟", "options": ["عيد الفيضان", "مواكب النصر", "عيد آمون", "عيد ميلاد الملك"], "answer": 1, "exp": "مواكب النصر التي يحتفل فيها الجيش بانتصاراته تعكس قوة الدولة وهيبتها العسكرية."}, {"week": 13, "lesson": "الحياة الاجتماعية", "type": "التقييم الثاني", "q": "«لعبة السيجة» والتي ما زالت تُمارس حتى الآن في الريف المصري دلالة على أن الحضارة المصرية القديمة تتميز بـ .......", "options": ["التواصل", "التقدم", "الأصالة", "الاستمرارية"], "answer": 3, "exp": "استمرار ممارسة ألعاب وعادات مصرية قديمة حتى اليوم يدل على استمرارية الحضارة المصرية عبر آلاف السنين."}, {"week": 13, "lesson": "الحياة الاجتماعية", "type": "التقييم الثالث", "q": "أهم الآثار الناتجة عن التقسيم الطبقي في مصر القديمة .......", "options": ["تحقيق العدالة الاجتماعية", "ارتفاع مستوى المعيشة", "اختلاف نظم التعليم", "المشاركة في الحياة السياسية"], "answer": 2, "exp": "أثر التقسيم الطبقي على المساكن والملابس وأسلوب التعليم (الفقراء يتعلمون الحرف من آبائهم، والأغنياء يرسلون أبناءهم للمدارس التابعة للدولة)."}, {"week": 13, "lesson": "الحياة الاجتماعية", "type": "التقييم الثالث", "q": "الدور الذي لعبته «تيتي شيري» و«إياح حتب» يؤكد إسهام المرأة في الجانب .......", "options": ["الثقافي والاجتماعي", "الديني والثقافي", "الاجتماعي والديني", "العسكري والسياسي"], "answer": 3, "exp": "شجعت الملكة تيتي شيري (جدة أحمس) والملكة إياح حتب (والدة أحمس) أبناءهما على مواصلة الكفاح وطرد الهكسوس وتحرير البلاد."}, {"week": 13, "lesson": "الحياة الاجتماعية", "type": "التقييم الثالث", "q": "ظهر رفض المصريين القدماء للظلم في عبادتهم للإله .......", "options": ["ماعت", "آمون", "إيزيس", "رع"], "answer": 0, "exp": "الإلهة «ماعت» هي إلهة الحق والصدق والعدل في مصر القديمة."}];
+
+    // بيانات الأسئلة المقالية الكاملة (40 سؤال)
+    const essayData = [{"week": 1, "type": "ورقة عمل الحصة", "q": "حدد تقييمك لمدى مصداقية العبارة الآتية: الحضارة الإنسانية سلسلة متصلة ساهمت كل أمة فيها بنصيب.", "ans": "العبارة صادقة تماماً؛ حيث بدأت الحضارات في الشرق القديم (مصر والعراق وفينيقيا)، ثم انتقلت إلى اليونان والرومان في الغرب، ثم عادت للشرق في الحضارة الإسلامية لنحو ألف عام، ثم انتقلت للغرب الحديث، وكل حضارة أخذت عن سابقتها وأضافت إليها دون أن تفقد هويتها."}, {"week": 1, "type": "ورقة عمل الحصة", "q": "ما العلاقة بين نشأة الحضارات واستقرار الأمن بالمجتمع عند ول ديورانت؟", "ans": "علاقة طردية وثيقة؛ يرى ول ديورانت أن الحضارة تبدأ حيث ينتهي الاضطراب والقلق، لأنه إذا ما أمن الإنسان من الخوف تحررت في نفسه دوافع التطلع وعوامل الإبداع والإنشاء."}, {"week": 1, "type": "الواجب المنزلي", "q": "ما رأيك في مفهوم الحضارة عند (ول ديورانت)؟", "ans": "مفهوم دقيق وواقعي؛ لأنه ربط بين الاستقرار والأمن وبين قدرة الإنسان على الإنتاج الثقافي والمادي، فالخوف والاضطراب يعيقان الإبداع والتعمير."}, {"week": 1, "type": "الواجب المنزلي", "q": "استنتج الأثر الناتج عن: تعارف وتواصل شعوب العالم منذ القدم.", "ans": "أدى إلى تبادل التراث الحضاري (الأخذ والعطاء والتأثير والتأثر) وتطور الحضارة الإنسانية واستمرارها كسلسلة متصلة دون أن تفقد كل حضارة هويتها الثقافية."}, {"week": 1, "type": "التقييم الأسبوعي", "q": "دلل على صدق العبارة تاريخياً: الشرق منارة الحضارة الإنسانية في العصور القديمة.", "ans": "حيث قامت على أرض الشرق القديم أعظم الحضارات الإنسانية الأولى مثل الحضارة المصرية القديمة، وحضارة بلاد العراق القديم (الرافدين)، وحضارة فينيقيا، وبلاد فارس، ومنها انتقلت الحضارة إلى أوروبا."}, {"week": 1, "type": "التقييم الأسبوعي", "q": "حدد العلاقة بين: أحواض الأنهار ونشأة الحضارة في بلاد الشرق.", "ans": "وفرت أحواض الأنهار (مثل النيل في مصر ودجلة والفرات في العراق) المياه العذبة والتربة الخصبة مما ساعد الإنسان على معرفة الزراعة والاستقرار وبناء الحضارة."}, {"week": 2, "type": "ورقة عمل الحصة", "q": "حدد أوجه الاختلاف بين: مفهوم التاريخ والحضارة.", "ans": "الحضارة هي ثمرة أي مجهود يقوم به الإنسان نتيجة تفاعله مع البيئة لتحسين ظروف حياته مادياً ومعنوياً وتعمير الكون؛ أما التاريخ فهو علم يتناول النشاط الإنساني في كافة الأزمنة المختلفة لمعرفة الماضي وفهم الحاضر واستشراف المستقبل."}, {"week": 2, "type": "ورقة عمل الحصة", "q": "استنتج الأثر الناتج على: اكتشاف الإنسان للزراعة.", "ans": "أدى اكتشاف الزراعة إلى استقرار الإنسان بدلاً من حياة التنقل والترحال، وبناء القرى والمدن، ومعرفة الكتابة وبداية العصور التاريخية."}, {"week": 2, "type": "الواجب المنزلي", "q": "أيد صحة العبارة التالية: دراسة التاريخ وفهمه من أهم عوامل تقبل الآخر.", "ans": "لأن دراسة التاريخ تبتعد بالإنسان عن التعصب وتثبت أن العالم لم يقم على حضارة واحدة أو عنصر واحد أو لغة واحدة، فلكل أمة نصيبها في الحضارة."}, {"week": 2, "type": "الواجب المنزلي", "q": "«يمكن اعتبار فترة التاريخ المعاصر عصر المتناقضات» ناقش العبارة مدللاً بأدلة تاريخية.", "ans": "حيث جمع بين إيجابيات عظيمة (حركات التحرر من الاستعمار، الثورة المعلوماتية والتكنولوجية، هبوط الإنسان على القمر) وسلبيات مدمرة (الحروب العالمية المدمرة، تفشي الأمراض الخطيرة، تلوث البيئة)."}, {"week": 2, "type": "التقييم الأسبوعي", "q": "دلل على صحة العبارة: اتسمت العصور الوسطى في معظم أحداثها بالصبغة الدينية.", "ans": "حيث شهدت انتشار المسيحية وسيطرة الكنيسة الكاثوليكية في أوروبا على شتى نواحي الحياة، وظهور الإسلام في القرن السابع الميلادي وانتشار الفتوحات الإسلامية."}, {"week": 3, "type": "ورقة عمل الحصة", "q": "دلل على صحة العبارة: تعد صلاية نعرمر نموذجاً هاماً لدراسة بعض جوانب الحضارة المصرية القديمة فنياً وعسكرياً.", "ans": "فنياً: لأنها لوحة من حجر الشيست الأخضر تحتوي على رسومات بارزة دقيقة من الأمام والخلف. وعسكرياً: لأنها تصور الملك نعرمر (مينا) وهو يضرب الأعداء ومناظر الجنود والأسلحة."}, {"week": 3, "type": "ورقة عمل الحصة", "q": "فسر أسباب: استخدام الأوستراكا في مختلف أشكال الحياة اليومية للطبقتين المتوسطة والفقيرة في مصر القديمة.", "ans": "لأن ورق البردي كان باهظ الثمن ويصعب الحصول عليه، فكانت الأوستراكا (كسرات الفخار) مادة متوفرة ورخيصة وسهلة الاستخدام في الإيصالات والخطابات والتدريب على الكتابة."}, {"week": 3, "type": "الواجب المنزلي", "q": "يُعد كتاب «تمحيص الأخبار» مرجعاً شاملاً لحضارة مصر القديمة وقت كتابته. ناقش ذلك.", "ans": "ألفه المؤرخ الإغريقي هيرودوت وخصص الجزء الثاني منه لمصر، وتحدث فيه عن جغرافيتها ومدنها والأحداث التاريخية التي مرت بها وأعمال ملوكها ومظاهر حضارتها."}, {"week": 3, "type": "التقييم الأسبوعي", "q": "بم تفسر: هناك صعوبة في الحصول على معلومات تاريخية عن عصر ما قبل الأسرات.", "ans": "لأن الإنسان لم يكن قد توصل لمعرفة الكتابة وتدوين الأحداث بعد، فتقتصر معلوماتنا على الآثار والبقايا المادية القليلة."}, {"week": 4, "type": "ورقة عمل الحصة", "q": "حدد تقييمك لمدى مصداقية العبارة: أشعار هوميروس أكثر دقة في تناولها لتاريخ الإغريق عن العملات المعدنية.", "ans": "العبارة غير صادقة؛ لأن العملات المعدنية (المسكوكات) من المصادر الأولية الدقيقة المعاصرة للحدث، بينما أشعار هوميروس (الإلياذة والأوديسة) من المصادر الثانوية التي تعتمد على الخيال والمبالغة."}, {"week": 4, "type": "الواجب المنزلي", "q": "حدد أهم مميزات كل من المصادر الأولية والثانوية لدراسة التاريخ.", "ans": "المصادر الأولية: أكثر دقة ومعاصرة لوقت وقوع الحدث. المصادر الثانوية (المراجع): متوفرة وسهلة الحصول عليها وتُعد بديلاً عن المصادر الأولية المفقودة."}, {"week": 4, "type": "التقييم الأسبوعي", "q": "«إذا طُلب منك كتابة بحث عن حضارة ما وأردت معلومات موضوعية وأكثر دقة أيهما تفضل كمصدر ولماذا؟»", "ans": "أفضل الاعتماد أولاً على المصادر الأولية (مثل الآثار والنقوش والبرديات والمسكوكات) لأنها من إنتاج الإنسان المعاصر للحدث فتتسم بالدقة والموضوعية."}, {"week": 5, "type": "ورقة عمل الحصة", "q": "«مصر هبة النيل» حدد دور النيل في نشأة الحضارة المصرية.", "ans": "حمل النيل الماء والطمي فساعد على الزراعة والاستقرار، كما علم المصريين الوحدة والتضامن لبناء الجسور، والتكافل والتكامل لتبادل المحاصيل، والتواصل فيما بينهم ومع الشعوب المجاورة."}, {"week": 5, "lesson": "عوامل قيام الحضارة (حتى الثروات المعدنية)", "type": "الواجب المنزلي", "q": "استنتج الأثر الناتج عن: موقع مصر الجغرافي وعلاقاتها بحضارات العالم القديم الأخرى.", "ans": "ساهم موقعها المتميز عند ملتقى قارات العالم القديم وإشرافها على البحرين المتوسط والأحمر في سهولة اتصالها وتأثيرها وتأثرها بالحضارات المجاورة."}, {"week": 6, "type": "ورقة عمل الحصة", "q": "حدد الأثر الناتج عن: وفرة الصخور والثروات المعدنية في مصر القديمة بالنسبة لحضارتها.", "ans": "مكنت المصري القديم من بناء الأهرامات والمعابد ونحت التماثيل وصناعة الحلي والأدوات والأسلحة فكانت من أغلى كنوز الحضارة."}, {"week": 6, "type": "الواجب المنزلي", "q": "«مصر هبة النيل» ما رأيك في هذه العبارة؟", "ans": "عبارة غير دقيقة لأنها أغفلت دور الإنسان المصري؛ والأصح ما قاله د. جمال حمدان: «مصر هبة النيل والمصريين»، فلولا كفاح المصري وترويضه للنهر ما قامت الحضارة."}, {"week": 7, "type": "ورقة عمل الحصة", "q": "«الاستقرار أهم دعائم التنمية والبناء» كيف تنطبق هذه العبارة على عصر الدولة القديمة؟", "ans": "اتسمت الدولة القديمة بحكومة منظمة قوية البنيان وتوافر الأمن والاستقرار، مما أدى لتقدم البلاد اقتصادياً وتشيد الأهرامات الضخمة."}, {"week": 7, "type": "الواجب المنزلي", "q": "استنتج الأثر الناتج عن: فقدان الملوك في مصر القديمة السيطرة على حكم البلاد خلال عصر الانتقال الأول.", "ans": "ازداد نفوذ حكام الأقاليم وامتنعوا عن دفع الضرائب، واضطرب الأمن، وعمت الفوضى وسادت الفتن وانهارت البلاد."}, {"week": 7, "type": "التقييم الأسبوعي", "q": "فسر: نقل أمنمحات الأول العاصمة من طيبة إلى أثيت تاوي.", "ans": "ليكون قريباً من الدلتا ومناطق التوسع الزراعي والمشروعات الاقتصادية، ولتسهيل السيطرة على أنحاء البلاد."}, {"week": 8, "type": "ورقة عمل الحصة", "q": "دلل على صحة العبارة: تتميز حروب بعض ملوك الدولة الحديثة بكونها حروباً دفاعية.", "ans": "حيث حارب أحمس لتحرير مصر من الهكسوس، وخاض تحتمس الثالث معركة مجدو لتأمين حدود مصر الشمالية الشرقية ضد تحالف أمراء آسيا، وتصدى رمسيس الثالث لشعوب البحر المتوسط."}, {"week": 8, "type": "التقييم الأسبوعي", "q": "ما مدى صحة العبارة تاريخياً: لم يكن العصر المتأخر كله ضعف واضمحلال.", "ans": "العبارة صحيحة؛ لأنه رغم الضعف والاحتلال الأجنبي، تخللته فترة نهضة (عصر النهضة في الأسرة 26) على يد الملك إبسماتيك الأول وابنه نخاو الثاني."}, {"week": 9, "type": "ورقة عمل الحصة", "q": "«لسد اللاهون آثار عمرانية في مصر القديمة» استنتج الآثار الناتجة عن إقامته.", "ans": "حجز مياه الفيضان ومنع إغراق الفيوم، وتخزين المياه لاستصلاح نحو 27 ألف فدان، وبناء مدن جديدة حول بحيرة موريس."}, {"week": 9, "type": "الواجب المنزلي", "q": "دلل على صحة العبارة التالية: تعددت أنواع الصيد في مصر القديمة.", "ans": "عرف المصريون صيد البر (كالغزلان والأسود)، وصيد الطيور (كالسمان والبجع)، وصيد الأسماك من النيل والترع والبحيرات."}, {"week": 10, "type": "ورقة عمل الحصة", "q": "الأسباب التي دفعت الدولة المصرية القديمة لوضع قوانين للمعاملات التجارية؟", "ans": "لضبط الأسواق، وحماية المعاملات التجارية من الغش والتلاعب، وضمان استقرار النشاط التجاري."}, {"week": 10, "type": "التقييم الأسبوعي", "q": "حدد العلاقة بين: عصر الملك سنوسرت الثالث والتجارة الخارجية لمصر الفرعونية.", "ans": "أزال سنوسرت الثالث العقبات الطبيعية التي واجهت التجارة الخارجية حيث شق قناة في صخور الجندل الأول عند أسوان لتسهيل مرور السفن التجارية مع النوبة، كما حفر قناة سيزوستريس لربط البحر الأحمر بالنيل."}, {"week": 11, "type": "ورقة عمل الحصة", "q": "حدد العلاقة بين: الدين عند قدماء المصريين وقمة الهرم السياسي في مصر الفرعونية.", "ans": "اعتنق المصريون فكرة «الملكية المقدسة»، فكان الفرعون يُعد إلهاً على الأرض يجمع في يده كل السلطات الدينية والدنيوية وتجب طاعته."}, {"week": 11, "lesson": "الواجب المنزلي", "q": "وضح أوجه الشبه والاختلاف بين: مجلس العشرة الكبار وكاتمو أسرار الملك.", "ans": "الشبه: كلاهما من معاوني الملك في الإدارة المركزية ويختارهما الملك. الاختلاف: مجلس العشرة الكبار يرأسه الوزير ويشرف على مرافق الدولة، بينما كاتمو أسرار الملك هم معاونون شخصيون للملك."}, {"week": 12, "type": "ورقة عمل الحصة", "q": "دلل على صحة العبارة تاريخياً: لمعركة مجدو 1479 ق.م نتائج عسكرية وسياسية.", "ans": "عسكرياً: انتصار الجيش المصري بقيادة تحتمس الثالث وتأمين حدود مصر الشمالية الشرقية. سياسياً: تدعيم النفوذ المصري في آسيا، وتكوين روابط اجتماعية وثقافية مع ملوك آسيا بإحضار أبنائهم للدراسة في مصر."}, {"week": 12, "type": "الواجب المنزلي", "q": "استنتج الأثر الناتج عن: ثورة الشعب الاجتماعية في نهاية الأسرة السادسة الفرعونية.", "ans": "خرجت مصر من محنتها أكثر قوة، وتحولت فكرة الملكية من ملكية مطلقة إلى ملكية مقيدة يلتزم فيها الحاكم برعاية مصالح الشعب وسيادة القانون، وارتفعت قيمة الفرد وانتشرت المساواة."}, {"week": 13, "type": "ورقة عمل الحصة", "q": "«ارتبطت بعض الأعياد القومية في مصر القديمة بالنواحي الاقتصادية» دلل على صحة العبارة.", "ans": "حيث احتفل المصريون القدماء بأعياد مرتبطة بالزراعة ومواسمها الاقتصادية مثل: عيد الفيضان، وعيد البذر، وعيد الحصاد."}, {"week": 13, "type": "ورقة عمل الحصة", "q": "«وضع حور محب قوانين لتحقيق العدالة الاجتماعية» استخلص الأسباب التي دفعت حور محب إلى إصدار هذه القوانين.", "ans": "لمواجهة الفوضى والفساد الذي انتشر في البلاد عقب الثورة الدينية لإخناتون، ومنع استغلال الموظفين والجنود للفلاحين، وتحقيق الاستقرار والعدالة."}, {"week": 13, "type": "الواجب المنزلي", "q": "«تنوعت أدوار المرأة الاقتصادية في مصر الفرعونية» دلل على صحة العبارة تاريخياً.", "ans": "مارست المرأة البيع والشراء في الأسواق، وعملت في الصناعات مثل الغزل والنسيج، وكان لها حق التملك والتصرف في أموالها الخاصة بالبيع أو الهبة."}, {"week": 13, "type": "التقييم الأسبوعي", "q": "فسر أسباب: بناء المصري القديم مسكنه في مناطق مرتفعة.", "ans": "لحماية المساكن من الغرق بمياه فيضان نهر النيل السنوي."}];
+
+    // حالة التطبيق الحالية
+    let currentMode = 'mcq';
+    let userAnswers = {};
+
+    // أيقونات SVG مساعدة لبطاقات الأسئلة والخيارات
+    const SVG_ICONS = {
+      week: `<svg class="icon-svg icon-sm" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>`,
+      type: `<svg class="icon-svg icon-sm" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>`,
+      num: `<svg class="icon-svg icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8"/><path d="M8 12h8"/></svg>`,
+      check: `<svg class="icon-svg" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>`,
+      cross: `<svg class="icon-svg" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`,
+      bulb: `<svg class="icon-svg icon-sm" viewBox="0 0 24 24"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/></svg>`,
+      eye: `<svg class="icon-svg icon-sm" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>`,
+      eyeOff: `<svg class="icon-svg icon-sm" viewBox="0 0 24 24"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>`,
+      award: `<svg class="icon-svg icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>`,
+      searchEmpty: `<svg class="icon-svg icon-lg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>`
+    };
+
+    // التبديل بين نمط الاختيار من متعدد والأسئلة المقالية
+    function switchMode(mode) {
+      currentMode = mode;
+      document.getElementById('btnModeMcq').classList.toggle('active', mode === 'mcq');
+      document.getElementById('btnModeEssay').classList.toggle('active', mode === 'essay');
+      document.getElementById('mcqProgressBox').style.display = mode === 'mcq' ? 'inline-flex' : 'none';
+      document.getElementById('mcqProgressBarWrap').style.display = mode === 'mcq' ? 'block' : 'none';
+      renderContent();
+    }
+
+    // بناء محتوى الأسئلة وفق الفلاتر والبحث
+    function renderContent() {
+      try {
+        const weekVal = document.getElementById('weekFilter').value;
+        const typeVal = document.getElementById('typeFilter').value;
+        const searchVal = document.getElementById('searchInput').value.trim().toLowerCase();
+        const container = document.getElementById('contentContainer');
+        container.innerHTML = '';
+
+        if (currentMode === 'mcq') {
+          const filtered = mcqData
+            .map((item, idx) => ({ ...item, originalIdx: idx }))
+            .filter(item => {
+              const matchWeek = weekVal === 'all' || String(item.week) === weekVal;
+              const matchType = typeVal === 'all' || item.type.includes(typeVal);
+              const matchSearch =
+                !searchVal ||
+                item.q.toLowerCase().includes(searchVal) ||
+                item.lesson.toLowerCase().includes(searchVal) ||
+                item.options.some(o => o.toLowerCase().includes(searchVal));
+              return matchWeek && matchType && matchSearch;
+            });
+
+          if (filtered.length === 0) {
+            container.innerHTML = `
+              <div class="empty-state">
+                <div class="empty-state-icon">${SVG_ICONS.searchEmpty}</div>
+                <p class="font-bold text-white mb-1">لا توجد أسئلة مطابقة لخيارات البحث الحالية</p>
+                <p class="text-sm">جرّب تغيير الأسبوع أو نوع التقييم أو كلمة البحث.</p>
+              </div>
+            `;
+            updateMcqStats(filtered);
+            return;
+          }
+
+          filtered.forEach((item, displayIdx) => {
+            const chosen = userAnswers[item.originalIdx];
+            const isAnswered = chosen !== undefined;
+
+            let optsHtml = '';
+            item.options.forEach((opt, optIdx) => {
+              let cls = 'opt-btn';
+              let statusIcon = '';
+
+              if (isAnswered) {
+                if (optIdx === item.answer) {
+                  cls += ' correct';
+                  statusIcon = `<span class="opt-status-icon text-emerald-400">${SVG_ICONS.check}</span>`;
+                } else if (optIdx === chosen) {
+                  cls += ' wrong';
+                  statusIcon = `<span class="opt-status-icon text-red-400">${SVG_ICONS.cross}</span>`;
+                }
+              }
+
+              optsHtml += `
+                <button class="${cls}" ${isAnswered ? 'disabled' : ''} onclick="chooseOpt(${item.originalIdx}, ${optIdx})">
+                  <span class="opt-content">
+                    <span class="opt-bullet"></span>
+                    <span>${opt}</span>
+                  </span>
+                  ${statusIcon}
+                </button>
+              `;
+            });
+
+            const card = document.createElement('div');
+            card.className = 'q-card';
+            card.innerHTML = `
+              <div class="q-meta">
+                <div class="q-tags">
+                  <span class="tag-week">${SVG_ICONS.week}<span>الأسبوع ${item.week}</span></span>
+                  <span class="tag-type">${SVG_ICONS.type}<span>${item.type}</span></span>
+                </div>
+                <span class="q-num">${SVG_ICONS.num}<span>سؤال ${displayIdx + 1}</span></span>
+              </div>
+              <div class="q-text">${item.q}</div>
+              <div class="options">${optsHtml}</div>
+              <div class="explanation" style="display: ${isAnswered ? 'block' : 'none'};">
+                <div class="explanation-header">${SVG_ICONS.bulb}<span>التفسير:</span></div>
+                <div>${item.exp}</div>
+              </div>
+            `;
+            container.appendChild(card);
+          });
+
+          updateMcqStats(filtered);
+        } else {
+          const filteredEssay = essayData.filter(item => {
+            const matchWeek = weekVal === 'all' || String(item.week) === weekVal;
+            const matchType = typeVal === 'all' || item.type.includes(typeVal);
+            const matchSearch =
+              !searchVal ||
+              item.q.toLowerCase().includes(searchVal) ||
+              item.ans.toLowerCase().includes(searchVal);
+            return matchWeek && matchType && matchSearch;
+          });
+
+          document.getElementById('totalCount').textContent = filteredEssay.length;
+
+          if (filteredEssay.length === 0) {
+            container.innerHTML = `
+              <div class="empty-state">
+                <div class="empty-state-icon">${SVG_ICONS.searchEmpty}</div>
+                <p class="font-bold text-white mb-1">لا توجد أسئلة مقالية مطابقة لخيارات البحث الحالية</p>
+                <p class="text-sm">جرّب تغيير الأسبوع أو نوع التقييم أو كلمة البحث.</p>
+              </div>
+            `;
+            return;
+          }
+
+          filteredEssay.forEach((item, idx) => {
+            const card = document.createElement('div');
+            card.className = 'q-card';
+            card.innerHTML = `
+              <div class="q-meta">
+                <div class="q-tags">
+                  <span class="tag-week">${SVG_ICONS.week}<span>الأسبوع ${item.week}</span></span>
+                  <span class="tag-type">${SVG_ICONS.type}<span>${item.type}</span></span>
+                </div>
+                <span class="q-num">${SVG_ICONS.num}<span>سؤال مقالي ${idx + 1}</span></span>
+              </div>
+              <div class="q-text">${item.q}</div>
+              <button class="essay-ans-btn" onclick="toggleEssayAns(this)">
+                ${SVG_ICONS.eye}
+                <span>إظهار الإجابة النموذجية</span>
+              </button>
+              <div class="essay-ans-box">
+                <div class="essay-ans-header">${SVG_ICONS.award}<span>الإجابة النموذجية:</span></div>
+                <div>${item.ans}</div>
+              </div>
+            `;
+            container.appendChild(card);
+          });
+        }
+      } catch (err) {
+        console.error('خطأ أثناء عرض الأسئلة:', err);
+      }
+    }
+
+    // تسجيل اختيار الطالب وحفظه
+    function chooseOpt(originalIdx, optIdx) {
+      if (userAnswers[originalIdx] !== undefined) return;
+      userAnswers[originalIdx] = optIdx;
+      renderContent();
+    }
+
+    // إظهار أو إخفاء الإجابة النموذجية للسؤال المقالي مع تحديث الأيقونة والنص
+    function toggleEssayAns(btn) {
+      const box = btn.nextElementSibling;
+      const isVisible = box.style.display === 'block';
+      box.style.display = isVisible ? 'none' : 'block';
+      btn.innerHTML = isVisible
+        ? `${SVG_ICONS.eye}<span>إظهار الإجابة النموذجية</span>`
+        : `${SVG_ICONS.eyeOff}<span>إخفاء الإجابة</span>`;
+    }
+
+    // تحديث الإحصائيات وشريط التقدم لأسئلة الاختيار من متعدد
+    function updateMcqStats(filtered) {
+      let answered = 0;
+      let score = 0;
+      filtered.forEach(item => {
+        if (userAnswers[item.originalIdx] !== undefined) {
+          answered++;
+          if (userAnswers[item.originalIdx] === item.answer) score++;
+        }
+      });
+
+      const total = filtered.length;
+      const pct = total > 0 ? Math.round((answered / total) * 100) : 0;
+
+      document.getElementById('totalCount').textContent = total;
+      document.getElementById('answeredCount').textContent = answered;
+      document.getElementById('scoreDisplay').textContent = `${score} / ${total}`;
+      document.getElementById('progressFill').style.width = `${pct}%`;
+    }
+
+    // إعادة تصفير جميع الإجابات والعودة لأعلى الصفحة
+    function resetQuiz() {
+      userAnswers = {};
+      renderContent();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // بدء العرض الأولي عند تحميل الصفحة
+    renderContent();
+  </script>
+</body>
+</html>
